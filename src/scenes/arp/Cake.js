@@ -164,6 +164,77 @@ RV.register(class Cake extends RV.Story {
     if (!this.alive(id)) return;
     z.destroy();
     RV.save.set('done', true); RV.save.set('idx', 0);
-    RV.ui.button(this, 180, 590, 220, 48, 'PLAY AGAIN', () => { RV.save.set('idx', 0); this.scene.start('Title'); }, { depth: D + 5 });
+    await this.wait(fast ? 1200 : 3500);              // let the P.S. sit on screen for a moment
+    if (!this.alive(id)) return;
+    await this.postCredits(id);
+    if (!this.alive(id)) return;
+    RV.ui.button(this, 180, 600, 220, 48, 'PLAY AGAIN', () => { RV.save.set('idx', 0); this.scene.start('Title'); }, { depth: 400 });
+  }
+
+  // Post-credits: back in her bedroom, the phone she got pulled into spits her back out.
+  async postCredits(id) {
+    const P = 300;                                     // above the credits
+    const CX = RV.W / 2, CY = 300, S = 8;
+    this.cameras.main.fadeOut(600, 0, 0, 0);
+    await this.wait(700);
+    if (!this.alive(id)) return;
+    RV.audio.stopMusic();
+    RV.bedroomArt(this);
+    RV.img(this, 0, 0, 'bg_bedroom').setOrigin(0).setDepth(P);
+    const dim = this.add.rectangle(0, 0, RV.W, RV.H, 0x1a1423, 0.55).setOrigin(0).setDepth(P + 1);
+    const phone = RV.img(this, CX, CY, 'phone').setScale(S).setDepth(P + 2);
+    const scr = { x: CX - 4 * S, y: CY - 6 * S, w: 8 * S, h: 11 * S };   // the phone texture's screen area
+    const glow = this.add.rectangle(CX, scr.y + scr.h / 2, scr.w, scr.h, 0xfff6e9, 1).setDepth(P + 3).setAlpha(0);
+    const swirl = this.add.graphics().setDepth(P + 4);
+    const tag = RV.ui.title(this, CX, 60, 'MEANWHILE, IN ARUNACHAL...', 8, RV.COL.gold, { origin: 0.5, depth: P + 5 });
+    this.cameras.main.fadeIn(600, 0, 0, 0);
+    await this.wait(900);
+    if (!this.alive(id)) return;
+
+    // the phone buzzes, the screen lights up and the vortex starts spinning again
+    RV.audio.sfx('pop');
+    await this.tween({ targets: phone, angle: { from: -8, to: 8 }, duration: 60, yoyo: true, repeat: 5 });
+    if (!this.alive(id)) return;
+    phone.setAngle(0);
+    this.tween({ targets: glow, alpha: 1, duration: 400 });
+    const spin = { a: 0 };
+    const sp = this.tweens.add({
+      targets: spin, a: -Math.PI * 8, duration: 1600, repeat: -1, onUpdate: () => {
+        swirl.clear();
+        for (let i = 0; i < 6; i++) {
+          const r = 6 + i * 6, a = spin.a + i * 0.9;
+          swirl.lineStyle(3, [0xff7aa2, 0xb9a3ff, 0x7cc6ff][i % 3], 1);
+          swirl.beginPath(); swirl.arc(CX, CY, r, a, a + Math.PI * 1.2); swirl.strokePath();
+        }
+      },
+    });
+    RV.audio.sfx('whoosh');
+    await this.wait(900);
+    if (!this.alive(id)) return;
+
+    // ...and out she comes, spinning
+    const rhea = RV.chars.sprite(this, CX, CY + 20, 'rhea').setScale(0).setDepth(P + 6);
+    RV.audio.sfx('plane');
+    this.cameras.main.flash(300, 255, 246, 233);
+    RV.ui.burst(this, CX, CY, 'spark', 28, [0xffd166, 0xff7aa2, 0xffffff], { life: 900, maxSpeed: 180, depth: P + 7 });
+    this.tweens.add({ targets: rhea, angle: { from: -720, to: 0 }, duration: 1000, ease: 'Cubic.out' });
+    await this.tween({ targets: rhea, x: 230, y: 470, scale: 4, duration: 1000, ease: 'Cubic.out' });
+    if (!this.alive(id)) return;
+    // thud: she lands on the floor
+    RV.audio.sfx('wrong'); RV.vibrate(60);
+    this.cameras.main.shake(200, 0.01);
+    await this.tween({ targets: rhea, y: 458, duration: 120, yoyo: true, ease: 'Sine.out' });
+    if (!this.alive(id)) return;
+
+    // the portal closes, the phone drops back onto the rug
+    sp.stop(); swirl.clear(); tag.destroy();
+    this.tweens.add({ targets: glow, alpha: 0, duration: 300 });
+    this.tweens.add({ targets: dim, alpha: 0, duration: 500 });
+    await this.tween({ targets: phone, x: 120, y: 380, scale: 3, duration: 500, ease: 'Sine.inOut' });
+    if (!this.alive(id)) return;
+    this.tweens.add({ targets: rhea, x: rhea.x - 4, duration: 70, yoyo: true, repeat: 3 });   // dizzy wobble
+    await this.wait(500);
+    if (!this.alive(id)) return;
+    await this.say([['rhea', 'That was a crazy dream!!', 'shocked']]);
   }
 });

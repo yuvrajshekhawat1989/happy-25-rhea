@@ -1,35 +1,39 @@
+// The bedroom in Arunachal. Shared: the post-credits scene in Cake.js comes back to this room.
+RV.bedroomArt = (scene) =>
+  RV.art.make(scene, 'bg_bedroom', 180, 320, (p) => {
+    p.r(0, 0, 180, 210, '#c9b6e4');
+    p.dither(0, 0, 180, 210, '#bba5da', 0);
+    p.r(0, 200, 180, 10, '#8e6fb8');
+    // window with hills at sunrise
+    p.r(96, 36, 64, 70, '#fff6e9');
+    p.grad(100, 40, 56, 62, ['#ffd1a8', '#ffb38a', '#ff8fa3']);
+    for (let x = 100; x < 156; x++) { const h = 84 - 8 * Math.sin(x * 0.12) - 4 * Math.sin(x * 0.3); p.r(x, h, 1, 102 - h, '#5d6fa3'); }
+    for (let x = 100; x < 156; x++) { const h = 92 - 5 * Math.sin(x * 0.2 + 2); p.r(x, h, 1, 102 - h, '#2f6b4f'); }
+    p.r(127, 40, 2, 62, '#fff6e9'); p.r(100, 70, 56, 2, '#fff6e9');
+    p.r(92, 104, 72, 4, '#8b5a2b');
+    // shelf + books
+    p.r(14, 70, 56, 4, '#8b5a2b');
+    ['#ff7aa2', '#7cc6ff', '#ffd166', '#7ee0b0', '#b9a3ff', '#ff9f1c', '#e2557a'].forEach((c, i) => p.r(16 + i * 7, 52 + (i % 2) * 3, 6, 18 - (i % 2) * 3, c));
+    p.r(60, 60, 6, 10, '#5fbf6a'); p.r(59, 66, 8, 4, '#c0392b');
+    // poster
+    p.r(20, 110, 34, 44, '#fff6e9'); p.grad(22, 112, 30, 40, ['#7cc6ff', '#ffd166']); p.circle(37, 128, 6, '#ff7aa2');
+    // floor
+    p.r(0, 210, 180, 110, '#a0704a');
+    for (let y = 214; y < 320; y += 10) p.r(0, y, 180, 1, '#8b5e3c');
+    for (let y = 210; y < 320; y += 20) for (let x = (y / 2) % 40; x < 180; x += 40) p.r(x, y, 1, 10, '#8b5e3c');
+    // bed
+    p.r(8, 176, 76, 40, '#6b4226'); p.r(10, 170, 72, 28, '#fff6e9'); p.r(10, 184, 72, 16, '#ff7aa2');
+    p.r(12, 172, 18, 10, '#ffffff'); p.r(8, 160, 6, 56, '#6b4226');
+    // rug
+    p.ellipse(120, 262, 46, 16, '#7ee0b0'); p.ellipse(120, 262, 38, 11, '#5fbf9a');
+  });
+
 RV.register(class Prologue extends RV.Story {
   constructor() { super('Prologue'); }
 
   build() {
     RV.audio.music('arp');
-    RV.art.make(this, 'bg_bedroom', 180, 320, (p) => {
-      p.r(0, 0, 180, 210, '#c9b6e4');
-      p.dither(0, 0, 180, 210, '#bba5da', 0);
-      p.r(0, 200, 180, 10, '#8e6fb8');
-      // window with hills at sunrise
-      p.r(96, 36, 64, 70, '#fff6e9');
-      p.grad(100, 40, 56, 62, ['#ffd1a8', '#ffb38a', '#ff8fa3']);
-      for (let x = 100; x < 156; x++) { const h = 84 - 8 * Math.sin(x * 0.12) - 4 * Math.sin(x * 0.3); p.r(x, h, 1, 102 - h, '#5d6fa3'); }
-      for (let x = 100; x < 156; x++) { const h = 92 - 5 * Math.sin(x * 0.2 + 2); p.r(x, h, 1, 102 - h, '#2f6b4f'); }
-      p.r(127, 40, 2, 62, '#fff6e9'); p.r(100, 70, 56, 2, '#fff6e9');
-      p.r(92, 104, 72, 4, '#8b5a2b');
-      // shelf + books
-      p.r(14, 70, 56, 4, '#8b5a2b');
-      ['#ff7aa2', '#7cc6ff', '#ffd166', '#7ee0b0', '#b9a3ff', '#ff9f1c', '#e2557a'].forEach((c, i) => p.r(16 + i * 7, 52 + (i % 2) * 3, 6, 18 - (i % 2) * 3, c));
-      p.r(60, 60, 6, 10, '#5fbf6a'); p.r(59, 66, 8, 4, '#c0392b');
-      // poster
-      p.r(20, 110, 34, 44, '#fff6e9'); p.grad(22, 112, 30, 40, ['#7cc6ff', '#ffd166']); p.circle(37, 128, 6, '#ff7aa2');
-      // floor
-      p.r(0, 210, 180, 110, '#a0704a');
-      for (let y = 214; y < 320; y += 10) p.r(0, y, 180, 1, '#8b5e3c');
-      for (let y = 210; y < 320; y += 20) for (let x = (y / 2) % 40; x < 180; x += 40) p.r(x, y, 1, 10, '#8b5e3c');
-      // bed
-      p.r(8, 176, 76, 40, '#6b4226'); p.r(10, 170, 72, 28, '#fff6e9'); p.r(10, 184, 72, 16, '#ff7aa2');
-      p.r(12, 172, 18, 10, '#ffffff'); p.r(8, 160, 6, 56, '#6b4226');
-      // rug
-      p.ellipse(120, 262, 46, 16, '#7ee0b0'); p.ellipse(120, 262, 38, 11, '#5fbf9a');
-    });
+    RV.bedroomArt(this);
     RV.img(this, 0, 0, 'bg_bedroom').setOrigin(0);
     this.rhea = RV.chars.sprite(this, 230, 470, 'rhea').setScale(4);
     this.phone = RV.img(this, 120, 380, 'phone').setScale(3);
