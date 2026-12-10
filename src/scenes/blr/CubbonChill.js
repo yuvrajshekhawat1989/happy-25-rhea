@@ -452,7 +452,10 @@
       this.target = null;
       this.reading = true;
       RV.audio.sfx('select');
-      RV.pdfReader.open(Object.assign({}, BOOK, { onClose: () => { this.reading = false; } }));
+      this.input.enabled = false;               // the park ignores every tap while the book is open
+      RV.pdfReader.open(Object.assign({}, BOOK, {
+        onClose: () => { this.reading = false; if (this.sys.isActive()) this.input.enabled = true; },
+      }));
     }
 
     // music

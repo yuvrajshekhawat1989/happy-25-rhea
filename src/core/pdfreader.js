@@ -55,6 +55,10 @@
       // In full-screen mode only the game's own box is visible, so the reader has to live inside it.
       const host = document.fullscreenElement || document.webkitFullscreenElement || document.getElementById('game') || document.body;
       host.appendChild(root);
+      // The game also listens for taps on the whole window. Keep the reader's taps to itself, or a tap on
+      // NEXT would also press whatever game button sits underneath it (like GO HOME).
+      ['touchstart', 'touchmove', 'touchend', 'touchcancel', 'mousedown', 'mousemove', 'mouseup', 'pointerdown', 'pointermove', 'pointerup', 'wheel']
+        .forEach((ev) => root.addEventListener(ev, (e) => e.stopPropagation()));
 
       let doc = null, page = Math.max(1, (opts.saveKey && RV.save.get(opts.saveKey)) || 1), busy = false, closed = false;
       const canvas = document.createElement('canvas');
