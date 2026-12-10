@@ -215,7 +215,7 @@
       this.closeOverlay();
       this.bar.setVisible(false);
       await this.say([
-        ['rhea_park', 'Sun\'s out. Nobody needs anything from me.', 'happy'],
+        ['rhea_park', 'Sun\'s out.', 'happy'],
         ['rhea_park', '...I should do this more often.', 'neutral'],
       ]);
       if (!this.alive(id)) return;

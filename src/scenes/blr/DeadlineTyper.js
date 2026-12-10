@@ -23,7 +23,8 @@ RV.register(class DeadlineTyper extends RV.Level {
   }
 
   build() {
-    this.WORDS = 'Wake up to skyline views from a home crafted for the way you love to live'.split(' ');
+    // 28 words: long enough that finishing is a race (it used to end with ~28s to spare)
+    this.WORDS = 'Wake up to skyline views from a home crafted for the way you love to live. Every room is filled with light and every evening ends in calm.'.split(' ');
     this.JARGON = ['JUST CHATGPT IT', 'AI WILL WRITE IT', 'SYNERGY', 'CIRCLE BACK', 'QUICK CALL?', 'PER MY LAST EMAIL', 'COPY-PASTE IT', 'BANDWIDTH'];
     this.PINGS = ['Radha: who wrote this TRASH??', 'Radha: not you {NAME}. everyone else.', 'Team: just use chatgpt lol', 'Radha: SEND IT. NOW.',
       'Team: is she ok??', 'Radha: why is this team so USELESS', 'Team: copy-paste from the AI, nobody checks', 'Client: make it feel more premium',
@@ -40,7 +41,7 @@ RV.register(class DeadlineTyper extends RV.Level {
     this.docText.setY(70);
     this.area = { x: 10, y: 270, w: 340, h: 360 };
 
-    this.idx = 0; this.timeLeft = 55; this.bubbles = []; this.pings = []; this.pingT = 5;
+    this.idx = 0; this.timeLeft = 60; this.bubbles = []; this.pings = []; this.pingT = 5;
     this.hud = RV.ui.hud(this, 'DEADLINE TYPER');
     this.hud.setTime(this.timeLeft); this.hud.setInfo('Words: 0/' + this.WORDS.length);
     this.renderDoc();
@@ -97,7 +98,7 @@ RV.register(class DeadlineTyper extends RV.Level {
     this.makeBubble(next, 'next');
     const others = RV.shuffle(this.WORDS.filter((w) => w.toLowerCase() !== next.toLowerCase())).slice(0, 3);
     others.forEach((w) => this.makeBubble(w, 'word'));
-    RV.shuffle(this.JARGON).slice(0, 2).forEach((w) => this.makeBubble(w, 'jargon'));
+    RV.shuffle(this.JARGON).slice(0, 3).forEach((w) => this.makeBubble(w, 'jargon'));   // 3 traps on screen
   }
 
   tapBubble(b) {
