@@ -51,12 +51,15 @@
                look: { skin: '#b98060', hair: '#3a2418', style: 'short', top: '#8b8b9e', bottom: '#3a3550', shoes: '#222', extra: 'lanyard' } },
     jogger:  { name: 'Jogger', sheet: null, portraits: null,
                look: { skin: '#a86f4c', hair: '#111111', style: 'short', top: '#ff4d4d', bottom: '#222222', shoes: '#fff', extra: 'headband' } },
-    kid1:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#e0b08a', hair: '#1e1414', style: 'short', top: '#ff9f1c', bottom: '#34446e', shoes: '#333' } },
-    kid2:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#c68863', hair: '#2a1a17', style: 'ponytail', top: '#7cc6ff', bottom: '#7a4fb0', shoes: '#333' } },
-    kid3:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#d9a07a', hair: '#3b2a20', style: 'spiky', top: '#5fd068', bottom: '#3a3550', shoes: '#333' } },
-    kid4:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#b98060', hair: '#14101c', style: 'bob', top: '#ff7aa2', bottom: '#34446e', shoes: '#333' } },
-    kid5:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#e0b08a', hair: '#5a3825', style: 'bun', top: '#ffd166', bottom: '#3c6e71', shoes: '#333' } },
-    kid6:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#a86f4c', hair: '#111111', style: 'short', top: '#b9a3ff', bottom: '#34446e', shoes: '#333' } },
+    // school uniforms: everyone in white except kid5 (front row, middle) in an orange shirt
+    kid1:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#e0b08a', hair: '#1e1414', style: 'short', top: '#f4f4f4', bottom: '#2b3a67', shoes: '#333' } },
+    kid2:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#c68863', hair: '#2a1a17', style: 'ponytail', top: '#f4f4f4', bottom: '#2b3a67', shoes: '#333' } },
+    kid3:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#d9a07a', hair: '#3b2a20', style: 'spiky', top: '#f4f4f4', bottom: '#2b3a67', shoes: '#333' } },
+    kid4:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#b98060', hair: '#14101c', style: 'bob', top: '#f4f4f4', bottom: '#2b3a67', shoes: '#333' } },
+    kid5:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#e0b08a', hair: '#1e1414', style: 'short', top: '#ff8c1a', bottom: '#2b3a67', shoes: '#333' } },
+    kid6:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#a86f4c', hair: '#111111', style: 'short', top: '#f4f4f4', bottom: '#2b3a67', shoes: '#333' } },
+    panam:   { name: 'Panam', sheet: null, portraits: null,   // 7 years old, North-eastern
+               look: { skin: '#e8c4a0', hair: '#141014', style: 'short', top: '#e63946', bottom: '#2b3a67', shoes: '#333', eyes: 'narrow' } },
   };
 
   RV.MOODS = ['neutral', 'happy', 'sad', 'shocked', 'determined'];

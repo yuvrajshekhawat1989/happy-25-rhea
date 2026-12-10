@@ -16,7 +16,7 @@ RV.register(class TravelMap extends RV.Story {
     this.P = {
       cbe: { x: X(76.96), y: Y(11.0), name: 'COIMBATORE', ch: 'CHAPTER 1', line: 'What was I even doing here?' },
       blr: { x: X(77.59), y: Y(12.97), name: 'BANGALORE', ch: 'CHAPTER 2', line: "Don't know if I hate this city or love it way too much." },
-      arp: { x: X(93.6), y: Y(27.1), name: 'ARUNACHAL', ch: 'CHAPTER 3', line: 'Home. Hills. A blank canvas.' },
+      arp: { x: X(93.6), y: Y(27.1), name: 'ARUNACHAL', ch: 'CHAPTER 3', line: 'Home. A blank canvas.' },
     };
 
     if (!this.textures.exists('india')) {
