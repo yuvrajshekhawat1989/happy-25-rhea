@@ -17,15 +17,16 @@
 // ─────────────────────────────────────────────────────────────────────────────
 (function (RV) {
   RV.CHARS = {
+    // Rhea: fair, long hair with bangs, white SLEEPING BEAUTY tee under a black jacket (her look all game)
     rhea:         { name: '{NAME}', sheet: null, portraits: null,
-                    look: { skin: '#c68863', hair: '#2a1a17', style: 'long', top: '#ff7aa2', bottom: '#34446e', shoes: '#4a3040' } },
-    rhea_cbe:     { base: 'rhea', sheet: null, look: { top: '#f4a259', bottom: '#7a4fb0', extra: 'bag' } },
+                    look: { skin: '#efc9a8', hair: '#2a1a17', style: 'bangs', top: '#f4f4f4', bottom: '#34446e', shoes: '#4a3040', extra: 'jacket' } },
+    rhea_cbe:     { base: 'rhea', sheet: null, look: { extra: 'jacket' } },
     rhea_grad:    { base: 'rhea', sheet: null, look: { top: '#2b2140', bottom: '#2b2140', extra: 'gown' } },
-    rhea_blr:     { base: 'rhea', sheet: null, look: { top: '#7cc6ff', bottom: '#34446e', extra: 'bag' } },
+    rhea_blr:     { base: 'rhea', sheet: null, look: { extra: 'jacket' } },
     rhea_park:    { base: 'rhea', sheet: null, ownPortrait: true, look: { top: '#1f5e3a', bottom: '#141414', extra: 'kurta' } },   // Cubbon: dark green kurta, black pyjama
-    rhea_office:  { base: 'rhea', sheet: null, look: { top: '#fff6e9', bottom: '#3a3550', extra: 'lanyard' } },
-    rhea_arp:     { base: 'rhea', sheet: null, look: { top: '#b23a48', bottom: '#34446e', extra: 'shawl' } },
-    rhea_teacher: { base: 'rhea', sheet: null, look: { top: '#5fbf9a', bottom: '#5fbf9a', extra: 'saree' } },
+    rhea_office:  { base: 'rhea', sheet: null, look: { extra: 'jacket' } },
+    rhea_arp:     { base: 'rhea', sheet: null, look: { extra: 'jacket' } },
+    rhea_teacher: { base: 'rhea', sheet: null, look: { extra: 'jacket' } },
     rhea_young:   { base: 'rhea', name: 'Little {NAME}', sheet: null, portraits: null, ownPortrait: true,
                     look: { top: '#ffd166', bottom: '#7a4fb0', style: 'ponytail' } },
 
@@ -81,7 +82,7 @@
     const skirt = L.extra === 'saree' || L.extra === 'gown';
 
     // hair behind the head
-    if (L.style === 'long' || L.style === 'wild') p.r(3, 4 + yb, 10, 11, L.hair);
+    if (L.style === 'long' || L.style === 'wild' || L.style === 'bangs') p.r(3, 4 + yb, 10, 11, L.hair);
     if (L.style === 'shoulder') p.r(3, 4 + yb, 10, 8, L.hair);
     if (L.style === 'wild') { p.r(2, 5 + yb, 1, 8, L.hair); p.r(13, 5 + yb, 1, 8, L.hair); p.px(1, 7 + yb, L.hair); p.px(14, 9 + yb, L.hair); }
     if (L.style === 'ponytail') { p.r(12, 4 + yb, 2, 3, L.hair); p.r(13, 6 + yb, 2, 7, L.hair); }
@@ -114,6 +115,9 @@
       case 'long':
         p.r(4, 2 + yb, 8, 2, H); p.r(3, 3 + yb, 10, 2, H); p.r(4, 5 + yb, 3, 1, H);
         p.r(3, 5 + yb, 1, 9, H); p.r(12, 5 + yb, 1, 9, H); break;
+      case 'bangs': // long hair with a straight fringe across the forehead
+        p.r(4, 2 + yb, 8, 2, H); p.r(3, 3 + yb, 10, 3, H); p.px(5, 6 + yb, H); p.px(8, 6 + yb, H); p.px(10, 6 + yb, H);
+        p.r(3, 6 + yb, 1, 8, H); p.r(12, 6 + yb, 1, 8, H); break;
       case 'shoulder':
         p.r(4, 2 + yb, 8, 2, H); p.r(3, 3 + yb, 10, 2, H); p.r(4, 5 + yb, 3, 1, H);
         p.r(3, 5 + yb, 1, 7, H); p.r(12, 5 + yb, 1, 7, H); break;
@@ -151,6 +155,12 @@
       case 'tie': p.r(7, 12 + yb, 2, 5, '#c0392b'); break;
       case 'gown': p.r(3, 1 + yb, 10, 2, '#111'); p.r(5, 0 + yb, 6, 1, '#111'); p.r(12, 3 + yb, 1, 3, '#ffd166'); p.r(6, 12 + yb, 4, 2, '#ffd166'); break;
       case 'headband': p.r(3, 4 + yb, 10, 1, '#ffffff'); break;
+      case 'jacket': { // open black jacket over a white tee with a little printed line of text
+        const J = '#17151c';
+        p.r(4, 12 + yb, 2, 7, J); p.r(10, 12 + yb, 2, 7, J);
+        p.r(3, 13 + yb + sw, 1, 5, J); p.r(12, 13 + yb - sw, 1, 5, J);
+        p.r(6, 14 + yb, 4, 1, '#e2557a'); p.r(6, 16 + yb, 3, 1, '#e2557a'); break;
+      }
       case 'kurta': // knee-length kurta over the pyjama, with a little neckline slit
         p.r(4, 12 + yb, 8, 10, L.top); p.r(3, 18 + yb, 10, 4, L.top); p.r(7, 12 + yb, 2, 2, RV.shade(L.top, 0.7));
         p.px(3, 21 + yb, RV.shade(L.top, 0.8)); p.px(12, 21 + yb, RV.shade(L.top, 0.8)); break;
@@ -162,13 +172,18 @@
   // ── 48x48 dialogue portrait ──────────────────────────────────────────────
   function drawPortrait(p, L, mood) {
     const skin = L.skin, H = L.hair, sh = RV.shade(skin, 0.82);
-    if (L.style === 'long') p.r(9, 12, 30, 32, H);
+    if (L.style === 'long' || L.style === 'bangs') p.r(9, 12, 30, 32, H);
     if (L.style === 'wild') { p.ellipse(24, 24, 19, 21, H); p.r(4, 18, 4, 20, H); p.r(40, 16, 4, 22, H); }
     if (L.style === 'bob') p.r(9, 12, 30, 20, H);
     if (L.style === 'shoulder') p.r(9, 12, 30, 26, H);   // hair down to the shoulders
     if (L.style === 'ponytail') p.ellipse(40, 22, 4, 10, H);
 
-    p.ellipse(24, 49, 20, 9, L.top);            // shoulders
+    if (L.extra === 'jacket') {                  // black jacket open over the white SLEEPING BEAUTY tee
+      p.ellipse(24, 49, 20, 9, '#17151c');
+      p.r(16, 40, 16, 8, L.top);
+      p.r(18, 42, 12, 1, '#e2557a'); p.r(19, 44, 10, 1, '#e2557a');      // the printed words, too small to spell out at 48px
+      p.line(16, 40, 14, 47, '#2e2a36'); p.line(31, 40, 33, 47, '#2e2a36');
+    } else p.ellipse(24, 49, 20, 9, L.top);     // shoulders
     p.r(20, 33, 8, 7, sh);                       // neck
     if (L.face === 'square') { p.r(13, 8, 22, 28, skin); p.r(12, 10, 24, 24, skin); } // square head
     else if (L.face === 'long') p.ellipse(24, 23, 10, 16, skin);  // long, narrow face
@@ -179,9 +194,10 @@
       case 'wild':
         [[12, 5], [18, 2], [24, 1], [30, 2], [36, 5], [8, 10], [40, 10]].forEach(([x, y]) => p.r(x - 2, y, 4, 6, H));
         // falls through
-      case 'long': case 'bob': case 'ponytail': case 'shoulder':
+      case 'long': case 'bob': case 'ponytail': case 'shoulder': case 'bangs':
         p.ellipse(24, 12, 13, 7, H); p.r(11, 12, 4, 11, H); p.r(33, 12, 4, 11, H); p.r(15, 14, 9, 4, H); p.r(24, 14, 6, 2, H);
-        if (L.style === 'long' || L.style === 'wild') { p.r(9, 16, 4, 28, H); p.r(35, 16, 4, 28, H); }
+        if (L.style === 'long' || L.style === 'wild' || L.style === 'bangs') { p.r(9, 16, 4, 28, H); p.r(35, 16, 4, 28, H); }
+        if (L.style === 'bangs') { p.r(12, 11, 24, 7, H); for (let x = 13; x < 36; x += 4) p.r(x, 18, 2, 1, H); }   // straight fringe
         if (L.style === 'bob') { p.r(9, 16, 4, 16, H); p.r(35, 16, 4, 16, H); }
         if (L.style === 'shoulder') { p.r(9, 16, 4, 22, H); p.r(35, 16, 4, 22, H); }
         break;

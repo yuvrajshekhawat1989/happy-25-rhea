@@ -1,6 +1,6 @@
 // Arunachal: one school year as a teacher. Every term brings a new problem; keep the CHAOS bar from filling.
 //   SUMMER  - it's too hot; the kids bring her the fan. Tap whoever is overheating to point the fan at them.
-//   MONSOON - the roof leaks. Drag buckets under the drips.
+//   MONSOON - rainy day, no PT: a spelling game. Tap the missing letter of each word on the board.
 //   AUTUMN  - Annual Day rehearsal. Copy the dance moves the orange-shirt boy leads.
 //   WINTER  - exams. Tap the cheat-chits flying between desks.
 // The orange-shirt boy (kid5, front row, centre) is the star. He is unnamed: no name tag shows when he talks.
@@ -12,7 +12,7 @@ RV.register(class TeacherRhea extends RV.Level {
       title: 'TEACHER ' + RV.NAME.toUpperCase(),
       music: 'arp',
       bg: '#3d2c5e',
-      how: 'Every term brings a new problem. Don\'t let the CHAOS bar fill up!\n\nSUMMER: tap whoever is overheating to point the fan at them.\nMONSOON: drag the buckets under the drips.\nAUTUMN: copy the dance moves.\nWINTER: tap the cheat-chits.',
+      how: 'Every term brings a new problem. Every mistake adds CHAOS, and it carries over all year. If it fills up, you lose!\n\nSUMMER: tap whoever is overheating to point the fan at them.\nMONSOON: tap the missing letter.\nAUTUMN: copy the dance moves.\nWINTER: tap the cheat-chits.',
       intro: [
         ['', 'And then, almost by accident, {NAME} became a teacher.'],
         ['kid5', 'Ma\'am! Ma\'am! MA\'AM! I\'m sitting in front. Forever.', 'happy'],
@@ -40,7 +40,6 @@ RV.register(class TeacherRhea extends RV.Level {
       p.r(0, 140, 180, 180, '#a0704a'); for (let y = 146; y < 320; y += 12) p.r(0, y, 180, 1, '#8b5e3c');
       [[20, 136], [74, 136], [128, 136], [20, 182], [74, 182], [128, 182]].forEach(([x, y]) => { p.r(x, y, 32, 12, '#8b5a2b'); p.r(x, y, 32, 3, '#b07a3a'); p.r(x + 2, y + 12, 3, 8, '#6b4226'); p.r(x + 27, y + 12, 3, 8, '#6b4226'); });
     });
-    RV.art.make(this, 'bucket', 14, 12, (p) => { p.r(1, 2, 12, 9, '#2e86ab'); p.r(0, 2, 14, 2, '#5fa8d3'); p.r(3, 0, 8, 1, '#8b8b9e'); p.px(2, 1, '#8b8b9e'); p.px(11, 1, '#8b8b9e'); p.outline(INK); });
     RV.art.make(this, 'chit', 8, 6, (p) => { p.r(0, 0, 8, 6, '#fff6e9'); p.r(1, 2, 6, 1, '#8b8b9e'); p.r(1, 4, 4, 1, '#8b8b9e'); p.outline(INK); });
     RV.img(this, 0, 0, 'bg_class').setOrigin(0);
     this.board = RV.ui.title(this, 128, 108, '', 8, RV.COL.paper, { origin: 0.5, align: 'center', lineSpacing: 6 });
@@ -62,12 +61,10 @@ RV.register(class TeacherRhea extends RV.Level {
     this.hud.setInfo('');
     this.hud.setTime(null);
     this.chaos = 0; this.season = 0; this.mode = null; this.termT = 0; this.objs = [];
-    this.fan = null; this.seq = null; this.listening = false; this.dragB = null;   // fresh state on every attempt
+    this.fan = null; this.seq = null; this.listening = false; this.letterBtns = [];   // fresh state on every attempt
     this.setBoard(0);
 
     this.input.on('pointerdown', (p) => this.onDown(p));
-    this.input.on('pointermove', (p) => this.onMove(p));
-    this.input.on('pointerup', () => this.onUp());
   }
 
   setBoard(i) { this.season = i; this.board.setText(this.SEASONS[i][0] + '\nTERM'); this.hud.setInfo(`Term ${i + 1}/4`); }
@@ -102,11 +99,11 @@ RV.register(class TeacherRhea extends RV.Level {
 
     this.setBoard(1);
     await this.beat(id, [
-      ['kid5', 'Ma\'am! It\'s raining INSIDE the class!', 'shocked'],
-      ['rhea', 'Buckets. BUCKETS!', 'determined'],
+      ['kid5', 'Ma\'am, it\'s raining. No PT today!', 'sad'],
+      ['rhea', 'Then it\'s a spelling game. Fill in the missing letters!', 'happy'],
     ]);
     if (!this.alive(id) || this.ended) return;
-    await this.term(id, 1, () => this.startLeaks(), 20);
+    await this.term(id, 1, () => this.startWords(), 0);
     if (!this.alive(id) || this.ended) return;
 
     this.setBoard(2);
@@ -137,8 +134,7 @@ RV.register(class TeacherRhea extends RV.Level {
       this.setBoard(i);
       RV.ui.pop(this, 180, 200, this.SEASONS[i][0] + '!', RV.COL.gold, 16);
       this.termT = seconds; this.termTimed = seconds > 0; this.termDone = res;
-      this.chaos *= 0.5;   // a fresh term calms the class down a bit
-      start();
+      start();             // chaos is NOT reset: it carries over from term to term
     });
   }
 
@@ -146,6 +142,8 @@ RV.register(class TeacherRhea extends RV.Level {
     if (!this.mode) return;
     this.mode = null;
     this.objs.forEach((o) => o.destroy()); this.objs = [];
+    if (this.letterBtns) { this.letterBtns.forEach((b) => b.destroy()); this.letterBtns = []; }
+    this.board.setVisible(true);
     this.fx.clear(); this.tip.setText('');
     RV.audio.sfx('coin');
     const done = this.termDone; this.termDone = null;
@@ -225,47 +223,64 @@ RV.register(class TeacherRhea extends RV.Level {
       g.fillStyle(0x1a1423, 1).fillRect(h.x - 16, h.y - 4, 32, 7);
       g.fillStyle(h.heat > 0.7 ? 0xff4d4d : h.heat > 0.4 ? 0xff9f1c : 0x7ee0b0, 1).fillRect(h.x - 15, h.y - 3, 30 * h.heat, 5);
       if (h.heat > 0.7) g.fillStyle(0x7cc6ff, 1).fillCircle(h.x + 14, h.y + 14 + ((t / 8) % 10), 2);
-      if (h.heat >= 1) { this.addChaos(16, h.x, h.y - 16, h.s === this.rhea ? 'MA\'AM IS MELTING!' : 'TOO HOT!'); h.heat = 0.55; }
+      if (h.heat >= 1) { this.addChaos(8, h.x, h.y - 16, h.s === this.rhea ? 'MA\'AM IS MELTING!' : 'TOO HOT!'); h.heat = 0.55; }
     });
   }
 
-  // ── MONSOON: buckets under the drips ─────────────────────────
-  startLeaks() {
-    this.mode = 'leaks';
+  // ── MONSOON: rainy-day spelling game (complete the word) ─────
+  startWords() {
+    this.mode = 'words';
     if (this.fan) { this.fan.destroy(); this.fan = null; }
-    this.buckets = [130, 180, 230].map((x) => { const b = RV.img(this, x, 590, 'bucket').setScale(3).setDepth(24); this.objs.push(b); return b; });
-    this.leaks = []; this.leakT = 0.3; this.dragB = null; this.puddles = this.add.graphics().setDepth(4); this.objs.push(this.puddles);
-    this.tip.setText('Drag the buckets under the drips!');
+    // [word, index of the missing letter]
+    this.WORDS = RV.shuffle([['MONSOON', 4], ['UMBRELLA', 3], ['RAINBOW', 5], ['PUDDLE', 4], ['THUNDER', 4], ['ELEPHANT', 5],
+      ['BUTTERFLY', 4], ['SCHOOL', 3], ['PENCIL', 4], ['TEACHER', 3], ['MOUNTAIN', 4], ['FROG', 2], ['CLOUDS', 3]]).slice(0, 7);
+    this.wordIdx = 0; this.wordFuse = 99; this.letterBtns = [];
+    this.board.setVisible(false);
+    this.wordText = RV.ui.title(this, 130, 112, '', 16, RV.COL.paper, { origin: 0.5, depth: 8 });
+    this.objs.push(this.wordText);
+    this.nextWord();
   }
 
-  tickLeaks(dt) {
-    this.leakT -= dt;
-    if (this.leakT <= 0 && this.leaks.length < 4) {
-      this.leakT = RV.rand(2.5, 3.5);
-      let x, y, n = 0;
-      do { x = RV.rand(40, 320); y = RV.rand(300, 560); n++; } while (n < 20 && this.leaks.some((l) => RV.dist(l.x, l.y, x, y) < 60));
-      this.leaks.push({ x, y, t: RV.rand(0.2, 0.8), drop: null, life: RV.rand(8, 12) });
-      RV.audio.sfx('pop');
+  nextWord() {
+    this.letterBtns.forEach((b) => b.destroy()); this.letterBtns = [];
+    if (this.wordIdx >= this.WORDS.length) { this.endTerm(); return; }
+    const [w, gap] = this.WORDS[this.wordIdx];
+    this.answer = w[gap];
+    this.wordText.setText(w.slice(0, gap) + '_' + w.slice(gap + 1));
+    const pool = 'ABCDEFGHIKLMNOPRSTUWY'.split('').filter((c) => c !== this.answer);
+    RV.shuffle([this.answer].concat(RV.shuffle(pool).slice(0, 2))).forEach((ch, i) => {
+      this.letterBtns.push(RV.ui.button(this, 110 + i * 76, 596, 62, 56, ch, () => this.pickLetter(ch), { once: false, size: 16, fill: RV.COL.plum, depth: 30 }));
+    });
+    this.wordFuse = 7;
+    this.tip.setText(`Word ${this.wordIdx + 1}/${this.WORDS.length}: tap the missing letter!`);
+  }
+
+  pickLetter(ch) {
+    if (this.mode !== 'words' || !this.running || this.wordFuse > 50) return;
+    if (ch === this.answer) {
+      RV.audio.sfx('coin');
+      this.wordText.setText(this.WORDS[this.wordIdx][0]);
+      RV.ui.pop(this, 180, 330, RV.pick(['CORRECT!', 'YAY MA\'AM!', 'SPELLING CHAMP!']), RV.COL.mint);
+      this.kids.forEach((k, j) => this.tweens.add({ targets: k, y: k.homeY - 8, duration: 120, delay: j * 30, yoyo: true }));
+      this.wordIdx++; this.wordFuse = 99;              // pause the fuse while the answer shows
+      this.time.delayedCall(700, () => { if (this.mode === 'words') this.nextWord(); });
+    } else {
+      this.addChaos(10, 180, 330, RV.pick(['WRONG LETTER, MA\'AM!', 'HAHA, NO!', 'THAT\'S NOT A WORD!']));
+      this.shake(120, 0.008);
     }
+  }
+
+  tickWords(dt) {
+    if (this.wordFuse > 50) { this.fx.clear(); return; }
+    this.wordFuse -= dt;
     const g = this.fx; g.clear();
-    for (let i = this.leaks.length - 1; i >= 0; i--) {
-      const l = this.leaks[i];
-      l.life -= dt;
-      // damp patch on the ceiling + a shadow where it will land
-      g.fillStyle(0x3a2a20, 0.5).fillEllipse(l.x, 180, 26, 8);
-      g.fillStyle(0x2e86ab, 0.25).fillEllipse(l.x, l.y, 30, 10);
-      if (!l.drop) { l.t -= dt; if (l.t <= 0) l.drop = { y: 182 }; }
-      else {
-        l.drop.y += 520 * dt;
-        g.fillStyle(0x7cc6ff, 1).fillRect(l.x - 2, l.drop.y - 6, 4, 8);
-        if (l.drop.y >= l.y) {
-          const caught = this.buckets.some((b) => Math.abs(b.x - l.x) < 26 && Math.abs(b.y - 8 - l.y) < 26);
-          if (caught) RV.audio.sfx('blip');
-          else { this.addChaos(7, l.x, l.y - 30, RV.pick(['MA\'AM, WATER!', 'SPLASH!', 'MY NOTEBOOK!'])); this.puddles.fillStyle(0x5b8fd6, 0.5).fillEllipse(l.x, l.y, 34, 10); }
-          l.drop = null; l.t = 0.9;
-        }
-      }
-      if (l.life <= 0 && !l.drop) this.leaks.splice(i, 1);
+    g.fillStyle(0x1a1423, 1).fillRect(38, 174, 184, 8);
+    g.fillStyle(this.wordFuse < 2.5 ? 0xff4d4d : 0xffd166, 1).fillRect(40, 176, 180 * Math.max(0, this.wordFuse / 7), 4);
+    if (this.wordFuse <= 0) {
+      this.addChaos(6, 180, 330, 'TOO SLOW, MA\'AM!');
+      this.wordText.setText(this.WORDS[this.wordIdx][0]);
+      this.wordIdx++; this.wordFuse = 99;
+      this.time.delayedCall(700, () => { if (this.mode === 'words') this.nextWord(); });
     }
   }
 
@@ -314,7 +329,7 @@ RV.register(class TeacherRhea extends RV.Level {
     this.tweens.add({ targets: this.rhea, y: 512, duration: 90, yoyo: true });
     if (this.seq[pos] !== i) {
       this.listening = false;
-      this.addChaos(14, 180, 330, RV.pick(['WRONG STEP, MA\'AM!', 'HE ADDED A SPIN?!', 'OOPS!']));
+      this.addChaos(12, 180, 330, RV.pick(['WRONG STEP, MA\'AM!', 'HE ADDED A SPIN?!', 'OOPS!']));
       this.seq = null;                                       // a fresh sequence of the same length
       this.time.delayedCall(700, () => this.showMoves(this.runId));
       return;
@@ -354,7 +369,7 @@ RV.register(class TeacherRhea extends RV.Level {
       c.t += dt / c.dur;
       const k = Math.min(1, c.t);
       c.setPosition(RV.lerp(c.fx, c.tx, k), RV.lerp(c.fy, c.ty, k) - 70 * 4 * k * (1 - k)).setAngle(k * 360);
-      if (k >= 1) { this.chits.splice(i, 1); c.destroy(); this.addChaos(9, c.tx, c.ty - 30, 'CHIT PASSED!'); }
+      if (k >= 1) { this.chits.splice(i, 1); c.destroy(); this.addChaos(7, c.tx, c.ty - 30, 'CHIT PASSED!'); }
     }
   }
 
@@ -366,9 +381,6 @@ RV.register(class TeacherRhea extends RV.Level {
     if (this.mode === 'fan') {
       const h = this.hot.find((x) => Math.abs(p.x - x.x) < 34 && p.y > x.y - 20 && p.y < x.y + (x.s === this.rhea ? 100 : 70));
       if (h) { this.aim = h; RV.audio.sfx('blip'); }
-    } else if (this.mode === 'leaks') {
-      const b = this.buckets.find((bb) => RV.dist(p.x, p.y, bb.x, bb.y) < 40);
-      if (b) { this.dragB = b; b.setScale(3.4); }
     } else if (this.mode === 'exam') {
       const c = this.chits.find((cc) => RV.dist(p.x, p.y, cc.x, cc.y) < 34);
       if (c) {
@@ -379,13 +391,6 @@ RV.register(class TeacherRhea extends RV.Level {
     }
   }
 
-  onMove(p) {
-    if (this.mode === 'leaks' && this.dragB && p.isDown) {
-      this.dragB.setPosition(RV.clamp(p.x, 24, RV.W - 24), RV.clamp(p.y, 290, 600));
-    }
-  }
-
-  onUp() { if (this.dragB) { this.dragB.setScale(3); this.dragB = null; } }
 
   // ── frame update ─────────────────────────────────────────────
   tick(dt, t) {
@@ -395,7 +400,7 @@ RV.register(class TeacherRhea extends RV.Level {
       if (this.termT <= 0) { this.endTerm(); }
     } else this.hud.setTime(null);   // untimed term (the dance): no clock
     if (this.mode === 'fan') this.tickFan(dt, t);
-    else if (this.mode === 'leaks') this.tickLeaks(dt);
+    else if (this.mode === 'words') this.tickWords(dt);
     else if (this.mode === 'exam') this.tickExam(dt);
 
     this.drawWindow();
@@ -404,7 +409,7 @@ RV.register(class TeacherRhea extends RV.Level {
       this.lose(RV.pick(['The class staged a coup. Recess is now permanent.', 'Total chaos. Someone is standing on a desk singing.']));
       return;
     }
-    this.chaos = Math.max(0, this.chaos - 1.5 * dt);
+    // no slow drain: every mistake stays on the bar for the rest of the year
     this.chaosBar.set(this.chaos / 100);
   }
 
