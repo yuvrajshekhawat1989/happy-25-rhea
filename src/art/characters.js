@@ -56,7 +56,7 @@
     kid2:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#c68863', hair: '#2a1a17', style: 'ponytail', top: '#f4f4f4', bottom: '#2b3a67', shoes: '#333' } },
     kid3:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#d9a07a', hair: '#3b2a20', style: 'spiky', top: '#f4f4f4', bottom: '#2b3a67', shoes: '#333' } },
     kid4:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#b98060', hair: '#14101c', style: 'bob', top: '#f4f4f4', bottom: '#2b3a67', shoes: '#333' } },
-    kid5:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#e0b08a', hair: '#1e1414', style: 'short', top: '#ff8c1a', bottom: '#2b3a67', shoes: '#333' } },
+    kid5:    { name: '', sheet: null, portraits: null, look: { skin: '#e0b08a', hair: '#1e1414', style: 'short', top: '#ff8c1a', bottom: '#2b3a67', shoes: '#333' } },
     kid6:    { name: 'Kid', sheet: null, portraits: null, look: { skin: '#a86f4c', hair: '#111111', style: 'short', top: '#f4f4f4', bottom: '#2b3a67', shoes: '#333' } },
     panam:   { name: 'Panam', sheet: null, portraits: null,   // 7 years old, North-eastern
                look: { skin: '#e8c4a0', hair: '#141014', style: 'short', top: '#e63946', bottom: '#2b3a67', shoes: '#333', eyes: 'narrow' } },

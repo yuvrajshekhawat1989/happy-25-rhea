@@ -73,6 +73,7 @@
     let hearts = [];
     return {
       setTime(s) {
+        if (s === null || s === undefined) { timer.setText(''); return; }   // no clock
         const v = Math.max(0, Math.ceil(s));
         timer.setText(String(v));
         timer.setColor(s <= 5 ? RV.COL.red : RV.COL.paper);

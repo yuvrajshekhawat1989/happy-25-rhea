@@ -1,4 +1,9 @@
-// Level 14: survive a school year. Answer questions, catch paper planes, keep chaos below 100.
+// Arunachal: one school year as a teacher. Every term brings a new problem; keep the CHAOS bar from filling.
+//   SUMMER  - it's too hot; the kids bring her the fan. Tap whoever is overheating to point the fan at them.
+//   MONSOON - the roof leaks. Drag buckets under the drips.
+//   AUTUMN  - Annual Day rehearsal. Copy the dance moves the orange-shirt boy leads.
+//   WINTER  - exams. Tap the cheat-chits flying between desks.
+// The orange-shirt boy (kid5, front row, centre) is the star. He is unnamed: no name tag shows when he talks.
 RV.register(class TeacherRhea extends RV.Level {
   constructor() { super('TeacherRhea'); }
 
@@ -7,11 +12,10 @@ RV.register(class TeacherRhea extends RV.Level {
       title: 'TEACHER ' + RV.NAME.toUpperCase(),
       music: 'arp',
       bg: '#3d2c5e',
-      how: 'When a kid raises a hand, tap the right answer at the bottom.\n\nTap paper planes to catch them before they fly out.\n\nWrong answers and missed planes raise CHAOS. Survive all four seasons.',
+      how: 'Every term brings a new problem. Don\'t let the CHAOS bar fill up!\n\nSUMMER: tap whoever is overheating to point the fan at them.\nMONSOON: drag the buckets under the drips.\nAUTUMN: copy the dance moves.\nWINTER: tap the cheat-chits.',
       intro: [
         ['', 'And then, almost by accident, {NAME} became a teacher.'],
-        ['kid1', 'Ma\'am! Ma\'am! MA\'AM!', 'happy'],
-        ['kid2', 'Ma\'am, he threw a paper plane at the fan!', 'shocked'],
+        ['kid5', 'Ma\'am! Ma\'am! MA\'AM! I\'m sitting in front. Forever.', 'happy'],
         ['rhea', 'Alright, class. One whole year. Let\'s do this.', 'determined'],
       ],
       outro: [
@@ -20,21 +24,15 @@ RV.register(class TeacherRhea extends RV.Level {
         ['kid2', 'Thank you for not getting angry when I ate the chalk.', 'neutral'],
         ['kid3', 'Please don\'t go back to Bangalore. There is no traffic here.', 'sad'],
         ['kid4', 'I drew you. You have seven fingers in it. Sorry.', 'happy'],
-        ['rhea', '...Who\'s crying? I\'m not crying. The chalk dust is crying.', 'sad'],
+        ['kid5', 'Ma\'am... next year also, I\'m sitting in front.', 'happy'],
+        ['rhea', 'Front row. Always.', 'happy'],
       ],
     };
   }
 
   build() {
-    this.Q = [
-      ['5 + 3 = ?', '8', ['6', '9']], ['Opposite of HOT?', 'COLD', ['WARM', 'ICE']], ['Capital of Arunachal?', 'ITANAGAR', ['TAWANG', 'ZIRO']],
-      ['Which planet is red?', 'MARS', ['VENUS', 'MOON']], ['4 x 3 = ?', '12', ['7', '15']], ['A baby cat is a...', 'KITTEN', ['PUPPY', 'CUB']],
-      ['10 - 4 = ?', '6', ['5', '14']], ['C _ T  (animal)', 'A', ['O', 'U']], ['Spider legs?', '8', ['6', '10']], ['More than one MOUSE?', 'MICE', ['MOUSES', 'MEESE']],
-      ['Fastest land animal?', 'CHEETAH', ['HORSE', 'YAK']], ['9 + 9 = ?', '18', ['16', '99']], ['Sun rises in the...', 'EAST', ['WEST', 'NORTH']],
-      ['Opposite of BIG?', 'SMALL', ['TALL', 'FAT']], ['Days in a week?', '7', ['5', '10']], ['Bees make...', 'HONEY', ['MILK', 'JAM']],
-      ['20 / 2 = ?', '10', ['22', '4']], ['Frozen water is...', 'ICE', ['STEAM', 'SAND']],
-    ];
-    // the school year starts in summer: [name, window sky colour, particle colour, falling style]
+    const INK = RV.INK;
+    // [name, window colour, particle colour, falling style]
     this.SEASONS = [['SUMMER', '#ffd78a', 0xfff3b0, 'sun'], ['MONSOON', '#5d6fa3', 0x9fd3ff, 'rain'], ['AUTUMN', '#b5654a', 0xff9f1c, 'leaf'], ['WINTER', '#8fb8d8', 0xffffff, 'snow']];
     RV.art.make(this, 'bg_class', 180, 320, (p) => {
       p.r(0, 0, 180, 320, '#e9d8b4'); p.dither(0, 0, 180, 140, '#e0cda6', 0);
@@ -43,157 +41,389 @@ RV.register(class TeacherRhea extends RV.Level {
       p.r(0, 140, 180, 180, '#a0704a'); for (let y = 146; y < 320; y += 12) p.r(0, y, 180, 1, '#8b5e3c');
       [[20, 136], [74, 136], [128, 136], [20, 182], [74, 182], [128, 182]].forEach(([x, y]) => { p.r(x, y, 32, 12, '#8b5a2b'); p.r(x, y, 32, 3, '#b07a3a'); p.r(x + 2, y + 12, 3, 8, '#6b4226'); p.r(x + 27, y + 12, 3, 8, '#6b4226'); });
     });
+    RV.art.make(this, 'bucket', 14, 12, (p) => { p.r(1, 2, 12, 9, '#2e86ab'); p.r(0, 2, 14, 2, '#5fa8d3'); p.r(3, 0, 8, 1, '#8b8b9e'); p.px(2, 1, '#8b8b9e'); p.px(11, 1, '#8b8b9e'); p.outline(INK); });
+    RV.art.make(this, 'chit', 8, 6, (p) => { p.r(0, 0, 8, 6, '#fff6e9'); p.r(1, 2, 6, 1, '#8b8b9e'); p.r(1, 4, 4, 1, '#8b8b9e'); p.outline(INK); });
     RV.img(this, 0, 0, 'bg_class').setOrigin(0);
-    this.board = RV.ui.title(this, 128, 108, '', 8, RV.COL.paper, { origin: 0.5 });
+    this.board = RV.ui.title(this, 128, 108, '', 8, RV.COL.paper, { origin: 0.5, align: 'center', lineSpacing: 6 });
     this.weatherG = this.add.graphics();
     this.kids = [];
     const pos = [[72, 266], [180, 266], [288, 266], [72, 358], [180, 358], [288, 358]];
     pos.forEach(([x, y], i) => {
       const k = RV.chars.sprite(this, x, y, 'kid' + (i + 1)).setDepth(5);
-      k.baseY = y; k.q = null; this.kids.push(k);
+      k.homeX = x; k.homeY = y; this.kids.push(k);
     });
+    this.star = this.kids[4];                             // the orange-shirt boy, front row centre
     this.rhea = RV.chars.sprite(this, 40, 520, 'rhea_teacher').setScale(3).setDepth(6);
-    this.answersY = 570;
+    this.fx = this.add.graphics().setDepth(20);           // per-term drawing layer (heat bars, fan wind, drips...)
+    this.tip = RV.ui.text(this, RV.W / 2, 46, '', 18, RV.COL.paper, { origin: [0.5, 0], depth: 52, stroke: RV.COL.ink, strokeThickness: 4 });   // what to do this term
 
     this.hud = RV.ui.hud(this, 'TEACHER ' + RV.NAME.toUpperCase());
     RV.ui.title(this, 116, 26, 'CHAOS', 8, RV.COL.paper, { depth: 51 });
     this.chaosBar = RV.ui.meter(this, 162, 26, 106, 8, RV.COL.red);
     this.hud.setInfo('');
-    this.chaos = 0; this.season = -1; this.SEASON_LEN = 16; this.qT = 1; this.planeT = 3; this.planes = []; this.active = null; this.chips = [];
-    this.stars = 0; this.particles = [];
-    this.setSeason(0);
+    this.hud.setTime(null);
+    this.chaos = 0; this.season = 0; this.mode = null; this.termT = 0; this.objs = [];
+    this.fan = null; this.seq = null; this.listening = false; this.dragB = null;   // fresh state on every attempt
+    this.setBoard(0);
 
-    this.input.on('pointerdown', (p) => {
-      if (!this.running) return;
-      const pl = this.planes.find((pp) => RV.dist(p.x, p.y, pp.x, pp.y) < 34);
-      if (pl) { this.catchPlane(pl); return; }
-      const chip = this.chips.find((c) => RV.inRect(p.x, p.y, c.rect));
-      if (chip) this.answer(chip);
+    this.input.on('pointerdown', (p) => this.onDown(p));
+    this.input.on('pointermove', (p) => this.onMove(p));
+    this.input.on('pointerup', () => this.onUp());
+  }
+
+  setBoard(i) { this.season = i; this.board.setText(this.SEASONS[i][0] + '\nTERM'); this.hud.setInfo(`Term ${i + 1}/4`); }
+
+  // ── the year, term by term ───────────────────────────────────
+  begin() { this.year(this.runId); }
+
+  // Story beats between terms pause the clock (dialogue only on the first attempt).
+  async beat(id, lines) {
+    if (this.retry || !lines.length) return;
+    this.running = false;
+    await RV.say(this, lines);
+    if (this.alive(id) && !this.ended) this.running = true;
+  }
+
+  async year(id) {
+    await this.beat(id, [
+      ['rhea', 'It is SO hot today. I am actually melting.', 'sad'],
+      ['kid5', 'Ma\'am, wait! Don\'t melt!', 'shocked'],
+    ]);
+    if (!this.alive(id) || this.ended) return;
+    if (!this.retry) await this.fanArrives(id);   // on a retry the fan is simply already there
+    if (!this.alive(id) || this.ended) return;
+    await this.beat(id, [
+      ['kid5', 'We brought you the fan from the staff room!', 'happy'],
+      ['rhea', '...You carried that whole thing here? For me?', 'happy'],
+      ['kid5', 'Now everybody is hot, Ma\'am. Point it at us also!', 'determined'],
+    ]);
+    if (!this.alive(id) || this.ended) return;
+    await this.term(id, 0, () => this.startFan(), 20);
+    if (!this.alive(id) || this.ended) return;
+
+    this.setBoard(1);
+    await this.beat(id, [
+      ['kid5', 'Ma\'am! It\'s raining INSIDE the class!', 'shocked'],
+      ['rhea', 'Buckets. BUCKETS!', 'determined'],
+    ]);
+    if (!this.alive(id) || this.ended) return;
+    await this.term(id, 1, () => this.startLeaks(), 20);
+    if (!this.alive(id) || this.ended) return;
+
+    this.setBoard(2);
+    await this.beat(id, [
+      ['', 'Annual Day is next week.'],
+      ['kid5', 'I\'m leading the dance, Ma\'am. I practised in the bathroom.', 'determined'],
+      ['rhea', 'Okay. Show me, and I\'ll follow.', 'happy'],
+    ]);
+    if (!this.alive(id) || this.ended) return;
+    await this.term(id, 2, () => this.startDance(), 0);
+    if (!this.alive(id) || this.ended) return;
+
+    this.setBoard(3);
+    await this.beat(id, [
+      ['', 'Exams.'],
+      ['kid5', 'Ma\'am, I am NOT cheating. My paper just... flies.', 'neutral'],
+      ['rhea', 'Eyes on your own paper, all of you.', 'determined'],
+    ]);
+    if (!this.alive(id) || this.ended) return;
+    await this.term(id, 3, () => this.startExam(), 20);
+    if (!this.alive(id) || this.ended) return;
+    this.win('A whole school year. Summer to winter, and the class survived. Mostly.');
+  }
+
+  // Runs one term until its challenge says it's done (or its timer runs out).
+  term(id, i, start, seconds) {
+    return new Promise((res) => {
+      this.setBoard(i);
+      RV.ui.pop(this, 180, 200, this.SEASONS[i][0] + '!', RV.COL.gold, 16);
+      this.termT = seconds; this.termTimed = seconds > 0; this.termDone = res;
+      this.chaos *= 0.5;   // a fresh term calms the class down a bit
+      start();
     });
   }
 
-  setSeason(i) {
-    this.season = i;
-    const [name] = this.SEASONS[i];
-    this.board.setText(name + '\nTERM');
-    this.board.setAlign('center').setLineSpacing(6);
-    this.hud.setInfo(`Season ${i + 1}/4`);
-    RV.ui.pop(this, 180, 200, name + '!', RV.COL.gold, 16);
+  endTerm() {
+    if (!this.mode) return;
+    this.mode = null;
+    this.objs.forEach((o) => o.destroy()); this.objs = [];
+    this.fx.clear(); this.tip.setText('');
+    RV.audio.sfx('coin');
+    const done = this.termDone; this.termDone = null;
+    this.time.delayedCall(500, () => done && done());
   }
 
-  ask() {
-    const free = this.kids.filter((k) => !k.q);
-    const kid = RV.pick(free);
-    const [q, a, wrong] = RV.pick(this.Q);
-    const bubble = this.add.container(RV.clamp(kid.x, 100, RV.W - 100), kid.y - 74).setDepth(30);
-    const g = this.add.graphics(); RV.ui.panelG(g, -95, -22, 190, 44, RV.COL.paper, RV.COL.ink);
-    const bar = this.add.rectangle(-90, 16, 180, 4, 0xff7aa2).setOrigin(0, 0.5);
-    bubble.add([g, RV.ui.text(this, 0, -2, q, 22, RV.COL.ink, { origin: 0.5 }), bar]);
-    bubble.setScale(0); this.tweens.add({ targets: bubble, scale: 1, duration: 150, ease: 'Back.out' });
-    kid.q = { bubble, a, life: 6, max: 6, bar };
-    this.tweens.add({ targets: kid, y: kid.baseY - 8, duration: 150, yoyo: true, repeat: 3 });
-    this.active = kid;
-    RV.audio.sfx('pop');
-    // answer chips
-    this.clearChips();
-    const opts = RV.shuffle([a].concat(wrong));
-    opts.forEach((o, i) => {
-      const x = 130 + i * 80, w = 76;
-      const c = this.add.container(x + 0, this.answersY).setDepth(40);
-      const cg = this.add.graphics(); RV.ui.panelG(cg, -w / 2, -24, w, 48, RV.COL.gold, RV.COL.ink);
-      c.add([cg, RV.ui.text(this, 0, 0, o, o.length > 6 ? 16 : 22, RV.COL.ink, { origin: 0.5 })]);
-      this.chips.push({ c, text: o, rect: { x: x - w / 2, y: this.answersY - 24, w, h: 48 } });
+  addChaos(n, x, y, msg) {
+    this.chaos += n;
+    RV.audio.sfx('wrong'); RV.vibrate(40);
+    if (msg) RV.ui.pop(this, x, y, msg, RV.COL.red);
+  }
+
+  // ── SUMMER: the kids bring her the fan ───────────────────────
+  makeFan() {
+    const c = this.add.container(0, 0).setDepth(25);
+    const g = this.add.graphics();
+    g.fillStyle(0x2b2140, 1).fillRect(-14, 16, 28, 6).fillRect(-3, 0, 6, 18);
+    g.fillStyle(0x8b8b9e, 1).fillCircle(0, 0, 18).fillStyle(0xbfe6ff, 1).fillCircle(0, 0, 15);
+    const blades = this.add.graphics();
+    c.add([g, blades]);
+    c.blades = blades;
+    return c;
+  }
+
+  fanArrives(id) {
+    return new Promise((res) => {
+      // two kids pop out to the staff room and carry the big fan back in
+      const [a, b] = [this.kids[1], this.kids[5]];
+      this.running = false;
+      const out = (k) => this.tweens.add({ targets: k, x: 390, duration: 700, onStart: () => k.walk(true).setFlipX(false) });
+      out(a); out(b);
+      this.time.delayedCall(1000, () => {
+        if (!this.alive(id)) return;
+        this.fan = this.makeFan(); this.fan.setPosition(430, 470);
+        a.setPosition(410, 470).setFlipX(true); b.setPosition(450, 470).setFlipX(true);
+        RV.audio.sfx('whoosh');
+        this.tweens.add({ targets: [this.fan], x: 180, duration: 1400, ease: 'Sine.out' });
+        this.tweens.add({ targets: a, x: 160, duration: 1400, ease: 'Sine.out' });
+        this.tweens.add({ targets: b, x: 200, duration: 1400, ease: 'Sine.out', onComplete: () => {
+          if (!this.alive(id)) return;
+          RV.ui.pop(this, 180, 420, 'THE FAN IS HERE!', RV.COL.gold, 16);
+          RV.audio.sfx('win');
+          [a, b].forEach((k) => this.tweens.add({ targets: k, x: k.homeX, y: k.homeY, duration: 800, onComplete: () => k.walk(false).setFlipX(false) }));
+          this.time.delayedCall(900, () => { if (!this.ended) this.running = true; res(); });
+        } });
+      });
     });
   }
 
-  clearChips() { this.chips.forEach((c) => c.c.destroy()); this.chips = []; }
-
-  resolveQ(kid) {
-    if (!kid.q) return;
-    const b = kid.q.bubble;
-    this.tweens.add({ targets: b, scale: 0, duration: 120, onComplete: () => b.destroy() });
-    kid.q = null;
-    if (this.active === kid) { this.active = null; this.clearChips(); }
+  startFan() {
+    this.mode = 'fan';
+    if (!this.fan) { this.fan = this.makeFan(); this.fan.setPosition(180, 470); }   // on a retry, the fan is already here
+    // everyone who can overheat: the six kids, and Rhea
+    this.hot = this.kids.map((k) => ({ s: k, x: k.x, y: k.y - 54, heat: RV.rand(0.1, 0.35), rate: RV.rand(0.06, 0.11) }));
+    this.hot.push({ s: this.rhea, x: this.rhea.x, y: this.rhea.y - 84, heat: 0.5, rate: 0.08 });
+    this.aim = this.hot[6]; this.fanAngle = Math.atan2(this.aim.y - 470, this.aim.x - 180);
+    this.tip.setText('Tap whoever is hottest to point the fan!');
   }
 
-  answer(chip) {
-    const kid = this.active; if (!kid || !kid.q) return;
-    if (chip.text === kid.q.a) {
-      this.stars++; this.chaos = Math.max(0, this.chaos - 8);
-      RV.audio.sfx('coin');
-      const s = RV.img(this, 40, 470, 'star').setScale(3).setDepth(50);
-      this.tweens.add({ targets: s, x: kid.x, y: kid.y - 40, duration: 350, ease: 'Quad.out', onComplete: () => { RV.ui.burst(this, s.x, s.y, 'star', 6, [0xffd166], { life: 400 }); s.destroy(); } });
-      this.resolveQ(kid);
-    } else {
-      this.chaos += 18; RV.audio.sfx('wrong'); this.flashRed(); RV.vibrate(50);
-      RV.ui.pop(this, kid.x, kid.y - 100, 'WRONG MA\'AM!', RV.COL.red);
-      this.resolveQ(kid);
+  tickFan(dt, t) {
+    const want = Math.atan2(this.aim.y + 20 - 470, this.aim.x - 180);
+    this.fanAngle += (want - this.fanAngle) * Math.min(1, dt * 8);
+    const fan = this.fan; fan.blades.clear();
+    const spin = t / 40;
+    fan.blades.fillStyle(0xfff6e9, 1);
+    for (let i = 0; i < 3; i++) { const a = spin + i * 2.094; fan.blades.fillTriangle(0, 0, Math.cos(a) * 14, Math.sin(a) * 14, Math.cos(a + 0.6) * 14, Math.sin(a + 0.6) * 14); }
+    const g = this.fx; g.clear();
+    // breeze lines toward the target
+    g.lineStyle(2, 0xffffff, 0.6);
+    for (let i = 0; i < 3; i++) {
+      const d = ((t / 6 + i * 40) % 120) + 20, sp = (i - 1) * 0.12;
+      g.lineBetween(180 + Math.cos(this.fanAngle + sp) * d, 470 + Math.sin(this.fanAngle + sp) * d, 180 + Math.cos(this.fanAngle + sp) * (d + 14), 470 + Math.sin(this.fanAngle + sp) * (d + 14));
+    }
+    this.hot.forEach((h) => {
+      h.heat += (h === this.aim ? -0.45 : h.rate * (1 + this.elapsed / 60)) * dt;
+      h.heat = RV.clamp(h.heat, 0, 1);
+      g.fillStyle(0x1a1423, 1).fillRect(h.x - 16, h.y - 4, 32, 7);
+      g.fillStyle(h.heat > 0.7 ? 0xff4d4d : h.heat > 0.4 ? 0xff9f1c : 0x7ee0b0, 1).fillRect(h.x - 15, h.y - 3, 30 * h.heat, 5);
+      if (h.heat > 0.7) g.fillStyle(0x7cc6ff, 1).fillCircle(h.x + 14, h.y + 14 + ((t / 8) % 10), 2);
+      if (h.heat >= 1) { this.addChaos(16, h.x, h.y - 16, h.s === this.rhea ? 'MA\'AM IS MELTING!' : 'TOO HOT!'); h.heat = 0.55; }
+    });
+  }
+
+  // ── MONSOON: buckets under the drips ─────────────────────────
+  startLeaks() {
+    this.mode = 'leaks';
+    if (this.fan) { this.fan.destroy(); this.fan = null; }
+    this.buckets = [130, 180, 230].map((x) => { const b = RV.img(this, x, 590, 'bucket').setScale(3).setDepth(24); this.objs.push(b); return b; });
+    this.leaks = []; this.leakT = 0.3; this.dragB = null; this.puddles = this.add.graphics().setDepth(4); this.objs.push(this.puddles);
+    this.tip.setText('Drag the buckets under the drips!');
+  }
+
+  tickLeaks(dt) {
+    this.leakT -= dt;
+    if (this.leakT <= 0 && this.leaks.length < 4) {
+      this.leakT = RV.rand(2.5, 3.5);
+      let x, y, n = 0;
+      do { x = RV.rand(40, 320); y = RV.rand(300, 560); n++; } while (n < 20 && this.leaks.some((l) => RV.dist(l.x, l.y, x, y) < 60));
+      this.leaks.push({ x, y, t: RV.rand(0.2, 0.8), drop: null, life: RV.rand(8, 12) });
+      RV.audio.sfx('pop');
+    }
+    const g = this.fx; g.clear();
+    for (let i = this.leaks.length - 1; i >= 0; i--) {
+      const l = this.leaks[i];
+      l.life -= dt;
+      // damp patch on the ceiling + a shadow where it will land
+      g.fillStyle(0x3a2a20, 0.5).fillEllipse(l.x, 180, 26, 8);
+      g.fillStyle(0x2e86ab, 0.25).fillEllipse(l.x, l.y, 30, 10);
+      if (!l.drop) { l.t -= dt; if (l.t <= 0) l.drop = { y: 182 }; }
+      else {
+        l.drop.y += 520 * dt;
+        g.fillStyle(0x7cc6ff, 1).fillRect(l.x - 2, l.drop.y - 6, 4, 8);
+        if (l.drop.y >= l.y) {
+          const caught = this.buckets.some((b) => Math.abs(b.x - l.x) < 26 && Math.abs(b.y - 8 - l.y) < 26);
+          if (caught) RV.audio.sfx('blip');
+          else { this.addChaos(7, l.x, l.y - 30, RV.pick(['MA\'AM, WATER!', 'SPLASH!', 'MY NOTEBOOK!'])); this.puddles.fillStyle(0x5b8fd6, 0.5).fillEllipse(l.x, l.y, 34, 10); }
+          l.drop = null; l.t = 0.9;
+        }
+      }
+      if (l.life <= 0 && !l.drop) this.leaks.splice(i, 1);
     }
   }
 
-  launchPlane() {
-    const kid = RV.pick(this.kids);
-    const pl = this.add.graphics().setDepth(35);
-    pl.fillStyle(0xfff6e9, 1).fillTriangle(-14, -6, 14, 0, -14, 6).fillStyle(0xcfcfe0, 1).fillTriangle(-14, 0, 14, 0, -6, 6);
-    pl.lineStyle(1, 0x1a1423, 1).strokeTriangle(-14, -6, 14, 0, -14, 6);
-    pl.x = kid.x; pl.y = kid.y - 30;
-    const dir = Math.random() < 0.5 ? -1 : 1;
-    pl.vx = dir * RV.rand(80, 120) * (1 + this.season * 0.15); pl.vy = RV.rand(-90, -40);
-    pl.scaleX = dir;
-    this.planes.push(pl);
-    RV.audio.sfx('whoosh');
+  // ── AUTUMN: Annual Day dance (copy the moves) ────────────────
+  startDance() {
+    this.mode = 'dance';
+    this.puddles = null;
+    this.ARROWS = ['<', '^', '>', 'v'];
+    this.round = 0; this.rounds = [3, 4, 5];
+    this.danceBtns = this.ARROWS.map((a, i) => {
+      const b = RV.ui.button(this, 75 + i * 70, 596, 60, 56, a, () => this.pressMove(i), { once: false, size: 16, fill: RV.COL.plum, depth: 30 });
+      this.objs.push(b); return b;
+    });
+    this.bigArrow = RV.ui.title(this, 180, 196, '', 32, RV.COL.gold, { origin: 0.5, depth: 30, stroke: RV.COL.ink, strokeThickness: 6 });
+    this.objs.push(this.bigArrow);
+    this.tip.setText('Watch him dance, then copy!');
+    this.time.delayedCall(500, () => this.showMoves(this.runId));
   }
 
-  catchPlane(pl) {
-    this.planes.splice(this.planes.indexOf(pl), 1);
-    RV.audio.sfx('pop'); RV.ui.pop(this, pl.x, pl.y - 10, 'CAUGHT!', RV.COL.mint);
-    pl.destroy();
-  }
-
-  tick(dt) {
-    const T = this.SEASON_LEN * 4;
-    this.hud.setTime(T - this.elapsed);
-    const s = Math.min(3, Math.floor(this.elapsed / this.SEASON_LEN));
-    if (s !== this.season) this.setSeason(s);
-    if (this.elapsed >= T) { this.win(`A whole school year. ${this.stars} gold stars handed out.`); return; }
-
-    this.chaos = Math.max(0, this.chaos - 1.5 * dt);
-    this.chaosBar.set(this.chaos / 100);
-
-    // questions
-    if (!this.active) { this.qT -= dt; if (this.qT <= 0) { this.qT = RV.rand(0.6, 1.4); this.ask(); } }
-    else {
-      const q = this.active.q;
-      q.life -= dt; q.bar.width = 180 * Math.max(0, q.life / q.max);
-      if (q.life <= 0) { this.chaos += 14; RV.audio.sfx('wrong'); RV.ui.pop(this, this.active.x, this.active.y - 100, 'MA\'AM?!', RV.COL.red); this.resolveQ(this.active); }
+  async showMoves(id) {
+    if (this.mode !== 'dance') return;
+    this.listening = false;
+    const n = this.rounds[this.round];
+    this.seq = this.seq && this.seq.length === n ? this.seq : Array.from({ length: n }, () => RV.randi(0, 3));
+    this.typed = [];
+    this.tip.setText(`Watch! Round ${this.round + 1}/3`);
+    const k = this.star, dx = [-16, 0, 16, 0], dy = [0, -16, 0, 10];
+    for (const m of this.seq) {
+      await new Promise((r) => this.time.delayedCall(250, r));
+      if (!this.alive(id) || this.mode !== 'dance') return;
+      this.bigArrow.setText(this.ARROWS[m]).setScale(1.4);
+      this.tweens.add({ targets: this.bigArrow, scale: 1, duration: 200 });
+      RV.audio.sfx('blip');
+      await new Promise((r) => this.tweens.add({ targets: k, x: k.homeX + dx[m], y: k.homeY + dy[m], duration: 220, yoyo: true, onComplete: r }));
+      if (!this.alive(id) || this.mode !== 'dance') return;
+      this.bigArrow.setText('');
     }
+    this.listening = true;
+    this.tip.setText(`Your turn! ${this.typed.length}/${n}`);
+  }
 
-    // planes
-    this.planeT -= dt;
-    if (this.planeT <= 0) { this.planeT = RV.rand(2.6, 4.2) - this.season * 0.4; this.launchPlane(); }
-    for (let i = this.planes.length - 1; i >= 0; i--) {
-      const pl = this.planes[i];
-      pl.vy += 35 * dt; pl.x += pl.vx * dt; pl.y += pl.vy * dt;
-      pl.rotation = Math.atan2(pl.vy, Math.abs(pl.vx)) * Math.sign(pl.vx);
-      if (pl.x < -30 || pl.x > RV.W + 30 || pl.y > RV.H + 30) {
-        this.planes.splice(i, 1); pl.destroy();
-        this.chaos += 10; RV.audio.sfx('wrong'); RV.ui.pop(this, RV.clamp(pl.x, 40, RV.W - 40), RV.clamp(pl.y, 80, 560), 'MISSED!', RV.COL.red);
+  pressMove(i) {
+    if (this.mode !== 'dance' || !this.listening || !this.running) return;
+    this.typed.push(i);
+    const pos = this.typed.length - 1;
+    this.tweens.add({ targets: this.rhea, y: 512, duration: 90, yoyo: true });
+    if (this.seq[pos] !== i) {
+      this.listening = false;
+      this.addChaos(14, 180, 330, RV.pick(['WRONG STEP, MA\'AM!', 'HE ADDED A SPIN?!', 'OOPS!']));
+      this.seq = null;                                       // a fresh sequence of the same length
+      this.time.delayedCall(700, () => this.showMoves(this.runId));
+      return;
+    }
+    RV.audio.sfx('select');
+    this.tip.setText(`Your turn! ${this.typed.length}/${this.seq.length}`);
+    if (this.typed.length === this.seq.length) {
+      this.listening = false; this.round++; this.seq = null;
+      RV.ui.pop(this, 180, 330, RV.pick(['SO GOOD, MA\'AM!', 'ANNUAL DAY READY!', 'NAILED IT!']), RV.COL.mint);
+      this.kids.forEach((kk, j) => this.tweens.add({ targets: kk, y: kk.homeY - 10, duration: 140, delay: j * 40, yoyo: true }));
+      if (this.round >= this.rounds.length) this.time.delayedCall(800, () => this.endTerm());
+      else this.time.delayedCall(900, () => this.showMoves(this.runId));
+    }
+  }
+
+  // ── WINTER: exams; confiscate the cheat-chits ────────────────
+  startExam() {
+    this.mode = 'exam';
+    this.chits = []; this.chitT = 0.6;
+    this.tip.setText('Tap the cheat-chits before they land!');
+  }
+
+  tickExam(dt) {
+    this.chitT -= dt;
+    if (this.chitT <= 0) {
+      this.chitT = RV.rand(0.75, 1.15) - this.termProgress() * 0.3;
+      // he's involved in most of them
+      const from = Math.random() < 0.6 ? this.star : RV.pick(this.kids);
+      let to; do { to = RV.pick(this.kids); } while (to === from);
+      const c = RV.img(this, from.x, from.y - 40, 'chit').setScale(3).setDepth(28);
+      c.fx = from.x; c.fy = from.y - 40; c.tx = to.x; c.ty = to.y - 40; c.t = 0; c.dur = RV.rand(1.2, 1.6);
+      this.chits.push(c); this.objs.push(c);
+      RV.audio.sfx('whoosh');
+    }
+    for (let i = this.chits.length - 1; i >= 0; i--) {
+      const c = this.chits[i];
+      c.t += dt / c.dur;
+      const k = Math.min(1, c.t);
+      c.setPosition(RV.lerp(c.fx, c.tx, k), RV.lerp(c.fy, c.ty, k) - 70 * 4 * k * (1 - k)).setAngle(k * 360);
+      if (k >= 1) { this.chits.splice(i, 1); c.destroy(); this.addChaos(9, c.tx, c.ty - 30, 'CHIT PASSED!'); }
+    }
+  }
+
+  termProgress() { return this.termTimed ? 1 - this.termT / 20 : 0; }
+
+  // ── input ────────────────────────────────────────────────────
+  onDown(p) {
+    if (!this.running) return;
+    if (this.mode === 'fan') {
+      const h = this.hot.find((x) => Math.abs(p.x - x.x) < 34 && p.y > x.y - 20 && p.y < x.y + (x.s === this.rhea ? 100 : 70));
+      if (h) { this.aim = h; RV.audio.sfx('blip'); }
+    } else if (this.mode === 'leaks') {
+      const b = this.buckets.find((bb) => RV.dist(p.x, p.y, bb.x, bb.y) < 40);
+      if (b) { this.dragB = b; b.setScale(3.4); }
+    } else if (this.mode === 'exam') {
+      const c = this.chits.find((cc) => RV.dist(p.x, p.y, cc.x, cc.y) < 34);
+      if (c) {
+        this.chits.splice(this.chits.indexOf(c), 1);
+        RV.audio.sfx('coin'); RV.ui.pop(this, c.x, c.y - 20, 'CONFISCATED!', RV.COL.mint);
+        this.tweens.add({ targets: c, x: this.rhea.x, y: this.rhea.y - 60, scale: 1, duration: 300, onComplete: () => c.destroy() });
       }
     }
+  }
 
-    // weather through the window
+  onMove(p) {
+    if (this.mode === 'leaks' && this.dragB && p.isDown) {
+      this.dragB.setPosition(RV.clamp(p.x, 24, RV.W - 24), RV.clamp(p.y, 290, 600));
+    }
+  }
+
+  onUp() { if (this.dragB) { this.dragB.setScale(3); this.dragB = null; } }
+
+  // ── frame update ─────────────────────────────────────────────
+  tick(dt, t) {
+    if (this.mode && this.termTimed) {
+      this.termT -= dt;
+      this.hud.setTime(this.termT);
+      if (this.termT <= 0) { this.endTerm(); }
+    } else this.hud.setTime(null);   // untimed term (the dance): no clock
+    if (this.mode === 'fan') this.tickFan(dt, t);
+    else if (this.mode === 'leaks') this.tickLeaks(dt);
+    else if (this.mode === 'exam') this.tickExam(dt);
+
+    this.drawWindow();
+    if (this.chaos >= 100) {   // checked before the decay, so a full bar always loses
+      this.chaosBar.set(1);
+      this.lose(RV.pick(['The class staged a coup. Recess is now permanent.', 'Total chaos. Someone is standing on a desk singing.']));
+      return;
+    }
+    this.chaos = Math.max(0, this.chaos - 1.5 * dt);
+    this.chaosBar.set(this.chaos / 100);
+  }
+
+  drawWindow() {
     const g = this.weatherG; g.clear();
-    const wx = 260, wy = 52, ww = 88, wh = 100;
-    g.fillStyle(RV.hex(this.SEASONS[this.season][1]), 1).fillRect(wx, wy, ww, wh);
+    const wx = 260, wy = 52, ww = 88, wh = 100, s = this.SEASONS[this.season];
+    g.fillStyle(RV.hex(s[1]), 1).fillRect(wx, wy, ww, wh);
     for (let i = 0; i < 12; i++) {
-      const kind = this.SEASONS[this.season][3], rain = kind === 'rain';
+      const kind = s[3], rain = kind === 'rain';
       const px = wx + ((i * 37 + this.elapsed * (rain ? 10 : 25)) % ww);
       const py = wy + ((i * 53 + this.elapsed * (rain ? 180 : kind === 'sun' ? 8 : 40)) % wh);
-      const col = this.SEASONS[this.season][2];
-      g.fillStyle(col, 1).fillRect(px, py, rain ? 2 : kind === 'sun' ? 3 : 4, rain ? 8 : kind === 'sun' ? 3 : 4);
+      g.fillStyle(s[2], 1).fillRect(px, py, rain ? 2 : kind === 'sun' ? 3 : 4, rain ? 8 : kind === 'sun' ? 3 : 4);
     }
     g.fillStyle(0xfff6e9, 1).fillRect(wx + ww / 2 - 2, wy, 4, wh).fillRect(wx, wy + wh / 2 - 2, ww, 4);
+  }
 
-    if (this.chaos >= 100) { this.chaosBar.set(1); this.lose('The class staged a coup. Recess is now permanent.'); }
+  onEnd() {
+    this.mode = null;
+    if (this.fan) { this.fan.destroy(); this.fan = null; }
   }
 });

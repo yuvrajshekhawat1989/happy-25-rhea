@@ -46,7 +46,7 @@
       const name = RV.chars.name(who);
       nameT.setText(name.toUpperCase());
       const nw = nameT.width + 20;
-      RV.ui.panelG(nameG, 16, BOX_Y - 22, nw, 26, RV.COL.rose, RV.COL.paper);
+      if (name) RV.ui.panelG(nameG, 16, BOX_Y - 22, nw, 26, RV.COL.rose, RV.COL.paper);   // unnamed speakers get no name tag
       nameT.setPosition(26, BOX_Y - 14);
       body.setPosition(134, BOX_Y + 16).setWordWrapWidth(W - 134 - 26, true).setColor(RV.COL.paper);
     }
