@@ -22,6 +22,7 @@
     rhea_cbe:     { base: 'rhea', sheet: null, look: { top: '#f4a259', bottom: '#7a4fb0', extra: 'bag' } },
     rhea_grad:    { base: 'rhea', sheet: null, look: { top: '#2b2140', bottom: '#2b2140', extra: 'gown' } },
     rhea_blr:     { base: 'rhea', sheet: null, look: { top: '#7cc6ff', bottom: '#34446e', extra: 'bag' } },
+    rhea_park:    { base: 'rhea', sheet: null, ownPortrait: true, look: { top: '#1f5e3a', bottom: '#141414', extra: 'kurta' } },   // Cubbon: dark green kurta, black pyjama
     rhea_office:  { base: 'rhea', sheet: null, look: { top: '#fff6e9', bottom: '#3a3550', extra: 'lanyard' } },
     rhea_arp:     { base: 'rhea', sheet: null, look: { top: '#b23a48', bottom: '#34446e', extra: 'shawl' } },
     rhea_teacher: { base: 'rhea', sheet: null, look: { top: '#5fbf9a', bottom: '#5fbf9a', extra: 'saree' } },
@@ -147,6 +148,9 @@
       case 'tie': p.r(7, 12 + yb, 2, 5, '#c0392b'); break;
       case 'gown': p.r(3, 1 + yb, 10, 2, '#111'); p.r(5, 0 + yb, 6, 1, '#111'); p.r(12, 3 + yb, 1, 3, '#ffd166'); p.r(6, 12 + yb, 4, 2, '#ffd166'); break;
       case 'headband': p.r(3, 4 + yb, 10, 1, '#ffffff'); break;
+      case 'kurta': // knee-length kurta over the pyjama, with a little neckline slit
+        p.r(4, 12 + yb, 8, 10, L.top); p.r(3, 18 + yb, 10, 4, L.top); p.r(7, 12 + yb, 2, 2, RV.shade(L.top, 0.7));
+        p.px(3, 21 + yb, RV.shade(L.top, 0.8)); p.px(12, 21 + yb, RV.shade(L.top, 0.8)); break;
       default: break;
     }
     p.outline(INK);
@@ -246,6 +250,7 @@
       case 'shawl': p.r(6, 41, 36, 4, '#f2c14e'); for (let x = 8; x < 40; x += 4) p.px(x, 42, '#b23a48'); break;
       case 'gown': p.r(10, 4, 28, 3, '#111'); p.r(16, 7, 16, 3, '#111'); p.r(36, 6, 1, 8, '#ffd166'); break;
       case 'headband': p.r(12, 14, 24, 2, '#fff'); break;
+      case 'kurta': p.r(22, 40, 4, 6, RV.shade(L.top, 0.7)); p.r(21, 40, 6, 1, RV.shade(L.top, 0.6)); break;
       case 'bag': p.line(14, 40, 20, 47, '#6b4226'); break;
       default: break;
     }

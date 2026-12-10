@@ -48,7 +48,7 @@
       TREES.forEach(([x, y]) => RV.img(this, x, y, 'ctree').setOrigin(0.5, 1).setDepth(y / 20));
       this.cloudShadows = [0, 1, 2].map((i) => this.add.ellipse(RV.rand(0, WW), 200 + i * 520, 180, 90, 0x1a1423, 0.08).setDepth(250));
 
-      this.rhea = RV.chars.sprite(this, 160, 1052, 'rhea_blr').setScale(3);
+      this.rhea = RV.chars.sprite(this, 160, 1052, 'rhea_park').setScale(3);
       this.rx = 160; this.ry = 1052;
       cam.startFollow(this.rhea, true, 0.12, 0.12, 0, 60);
       this.phones = RV.img(this, 0, 0, 'headphones').setScale(2).setVisible(false);
@@ -89,7 +89,9 @@
       this.buildGrid();
       const walkTo = (p) => {
         if (!this.exploring || this.overlay || this.reading || this.menuOpen || p.y > 548) return;
-        const tx = RV.clamp(p.worldX, 14, WW - 14), ty = RV.clamp(p.worldY, 40, WH - 10);
+        // work out the map position ourselves: on phones the touch's world position isn't kept up to date when the camera has scrolled
+        const wp = this.cameras.main.getWorldPoint(p.x, p.y);
+        const tx = RV.clamp(wp.x, 14, WW - 14), ty = RV.clamp(wp.y, 40, WH - 10);
         this.path = this.findPath(this.rx, this.ry, tx, ty);
         this.target = this.path.length ? this.path.shift() : null;
         this.marker.setPosition(tx, ty).setVisible(true).setAlpha(1);
@@ -201,7 +203,7 @@
     async play(id) {
       await this.say([
         ['', 'Sunday. Cubbon Park. The only place in Bangalore where the traffic is just birds.'],
-        ['rhea', 'No deadlines. No traffic. Just me, a book and my playlist.', 'happy'],
+        ['rhea_park', 'No deadlines. No traffic. Just me, a book and my playlist.', 'happy'],
       ]);
       if (!this.alive(id)) return;
       this.bar.setVisible(true);
@@ -213,8 +215,8 @@
       this.closeOverlay();
       this.bar.setVisible(false);
       await this.say([
-        ['rhea', 'Sun\'s out. Nobody needs anything from me.', 'happy'],
-        ['rhea', '...I should do this more often.', 'neutral'],
+        ['rhea_park', 'Sun\'s out. Nobody needs anything from me.', 'happy'],
+        ['rhea_park', '...I should do this more often.', 'neutral'],
       ]);
       if (!this.alive(id)) return;
       this.stopTrack(true);
@@ -516,7 +518,7 @@
       this.trackIdx = i;
       const tr = PLAYLIST[i];
       this.playing = true;
-      this.phones.setVisible(true);
+
       this.nowT.setText(`Now playing: ${tr.title} - ${tr.artist}`);
       RV.audio.sfx('select');
       RV.audio.init();
@@ -540,7 +542,7 @@
         if (this.eq) this.eq.clear();
       } else {
         this.playing = true;
-        this.phones.setVisible(true);
+  
         const tr = PLAYLIST[this.trackIdx];
         this.nowT.setText(`Now playing: ${tr.title} - ${tr.artist}`);
         if (this.audioEl) this.audioEl.play().catch(() => {}); else this.playTrack(this.trackIdx);

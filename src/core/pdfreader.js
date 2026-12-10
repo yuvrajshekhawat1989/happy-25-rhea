@@ -21,7 +21,7 @@
   }
 
   const css = `
-  #rv-reader{position:fixed;inset:0;z-index:20;background:#1a1423;display:flex;flex-direction:column;color:#fff6e9;font-family:'VT323',monospace;touch-action:auto;user-select:none}
+  #rv-reader{position:fixed;top:0;left:0;right:0;bottom:0;z-index:20;background:#1a1423;display:flex;flex-direction:column;color:#fff6e9;font-family:'VT323',monospace;touch-action:auto;user-select:none}
   #rv-reader .hd{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:3px solid #fff6e9;background:#2b2140}
   #rv-reader .ttl{font-family:'Press Start 2P',monospace;font-size:11px;color:#ffd166;flex:1;line-height:1.5}
   #rv-reader .ttl small{display:block;font-family:'VT323',monospace;font-size:18px;color:#b9a3ff}
@@ -52,7 +52,9 @@
       const prev = el('button', '', '&lt; PREV'), next = el('button', '', 'NEXT &gt;'), num = el('div', 'num', '');
       ft.appendChild(prev); ft.appendChild(num); ft.appendChild(next);
       root.appendChild(hd); root.appendChild(pg); root.appendChild(th); root.appendChild(ft);
-      document.body.appendChild(root);
+      // In full-screen mode only the game's own box is visible, so the reader has to live inside it.
+      const host = document.fullscreenElement || document.webkitFullscreenElement || document.getElementById('game') || document.body;
+      host.appendChild(root);
 
       let doc = null, page = Math.max(1, (opts.saveKey && RV.save.get(opts.saveKey)) || 1), busy = false, closed = false;
       const canvas = document.createElement('canvas');
