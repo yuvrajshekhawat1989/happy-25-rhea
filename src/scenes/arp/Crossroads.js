@@ -43,14 +43,11 @@ RV.register(class Crossroads extends RV.Story {
   }
 
   async play(id) {
-    await this.say([
-      ['', 'Three paths. No map. Every sign says the same thing.'],
-      ['rhea', 'Of course they do.', 'neutral'],
-    ]);
+    await this.wait(600);
     if (!this.alive(id)) return;
-    // pick a path
+    // the player just picks one of the three paths
     const choice = await new Promise((resolve) => {
-      const hint = RV.ui.title(this, 180, 470, 'PICK A PATH. ANY PATH.', 8, RV.COL.paper, { origin: 0.5, stroke: RV.COL.ink, strokeThickness: 4 });
+      const hint = RV.ui.title(this, 180, 470, 'CHOOSE ONE OF THE THREE PATHS', 8, RV.COL.paper, { origin: 0.5, stroke: RV.COL.ink, strokeThickness: 4 });
       this.tweens.add({ targets: hint, alpha: 0.3, duration: 500, yoyo: true, repeat: -1 });
       const zones = this.signs.map((s) => this.add.zone(s.x, 420, 110, 260).setInteractive());
       zones.forEach((z, i) => z.on('pointerdown', () => { zones.forEach((zz) => zz.destroy()); hint.destroy(); RV.audio.sfx('select'); resolve(i); }));
@@ -71,15 +68,14 @@ RV.register(class Crossroads extends RV.Story {
     await this.wait(900);
     if (!this.alive(id)) return;
     await this.say([
-      ['', 'Every path led to the same hill.'],
+      ['', 'Every path leads to little {NAME}.'],
       ['rhea_young', '...Are you me?', 'shocked'],
       ['rhea', 'Twenty-five-year-old you. Hi.', 'happy'],
       ['rhea_young', 'So... did we figure it out? What we\'re supposed to do?', 'neutral'],
       ['rhea', 'Honestly? Not yet.', 'neutral'],
       ['rhea_young', 'Oh.', 'sad'],
-      ['rhea', 'But listen. You\'re going to live in three cities. Earn two degrees.', 'happy'],
-      ['rhea', 'You\'ll write for a living. Make a home. Paint. Teach a room full of kids who think you\'re better than Google.', 'happy'],
-      ['rhea', 'And you\'ll walk away from things that don\'t fit. That\'s not being lost. That\'s paying attention.', 'determined'],
+      ['rhea', 'But listen. You\'re going to travel. Draw. Experience this beautiful life.', 'happy'],
+      ['rhea', 'You\'ll teach wonderful kids who will love you and tell you you\'re the most beautiful.', 'happy'],
       ['rhea', 'You won\'t always know what\'s next. That\'s okay. A blank page was never your enemy.', 'neutral'],
       ['rhea', 'Be as kind to yourself as you were to every kid in that classroom.', 'happy'],
       ['rhea_young', 'So... we\'re okay?', 'sad'],

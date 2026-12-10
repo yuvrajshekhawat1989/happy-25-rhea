@@ -134,7 +134,6 @@ RV.register(class Cake extends RV.Story {
       ['p', 'CHAPTER 2 - BANGALORE'], ['b', 'First Day at Christ'], ['b', 'Cubbon Chill'], ['b', 'Deadline Typer'],
       ['b', 'Move-in Day'], ['b', 'Ecoworld Burger Stack'], ['b', 'The Big Red Button'], ['s', ''],
       ['p', 'CHAPTER 3 - ARUNACHAL'], ['b', 'Art Studio'], ['b', 'Playing with Panam'], ['b', 'Teacher {NAME}'], ['s', ''],
-      ['b', 'Three cities. Two degrees.'], ['b', 'One very good heart.'], ['s', ''],
       ['b', 'Chapter 26 is still unwritten.'], ['b', 'That\'s the exciting part.'], ['s', ''], ['s', ''],
       ['g', 'THE END'], ['b', '(for now)'],
     ];

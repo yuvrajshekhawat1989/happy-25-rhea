@@ -19,13 +19,12 @@ RV.register(class TeacherRhea extends RV.Level {
         ['rhea', 'Alright, class. One whole year. Let\'s do this.', 'determined'],
       ],
       outro: [
-        ['', 'Last day of school. Six folded notes on her desk.'],
-        ['kid1', 'Ma\'am you are the best teacher. Better than Google.', 'happy'],
+        ['', 'Last day of school. Little folded notes all over her desk.'],
         ['kid2', 'Thank you for not getting angry when I ate the chalk.', 'neutral'],
-        ['kid3', 'Please don\'t go back to Bangalore. There is no traffic here.', 'sad'],
+        ['kid3', 'Ma\'am, please keep teaching us. Don\'t go to Bangalore.', 'sad'],
         ['kid4', 'I drew you. You have seven fingers in it. Sorry.', 'happy'],
         ['kid5', 'Ma\'am... next year also, I\'m sitting in front.', 'happy'],
-        ['rhea', 'Front row. Always.', 'happy'],
+        ['rhea', 'You guys will make me cry. You\'re all really sweet.', 'sad'],
       ],
     };
   }
