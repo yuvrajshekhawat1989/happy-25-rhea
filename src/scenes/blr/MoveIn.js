@@ -7,11 +7,11 @@ RV.register(class MoveIn extends RV.Level {
       title: 'MOVE-IN DAY',
       music: 'blr',
       bg: '#3d2c5e',
-      how: 'Drag furniture from the tray onto the floor plan.\nTap a piece to rotate it.\nDrag a placed piece to move it.\n\nEvery piece must fit. The movers leave in 90 seconds.',
+      how: 'Drag furniture from the tray onto the floor plan.\nTap a piece to rotate it.\nDrag a placed piece to move it.\n\nEvery piece must fit. The movers leave in 22 seconds!',
       intro: [
         ['', 'First salary. First apartment. Zero furniture skills.'],
         ['rhea', 'My own place! A bed, a bookshelf, a desk for writing...', 'happy'],
-        ['', 'The movers leave in 90 seconds. Everything has to fit.'],
+        ['', 'The movers leave in 22 seconds. Everything has to fit.'],
         ['rhea', 'Everything?', 'shocked'],
       ],
       outro: [
@@ -62,7 +62,7 @@ RV.register(class MoveIn extends RV.Level {
       return pc;
     });
 
-    this.timeLeft = 90;
+    this.timeLeft = 22;   // tight on purpose: a fast run finishes with ~3-4s left
     this.hud = RV.ui.hud(this, 'MOVE-IN DAY');
     this.hud.setTime(this.timeLeft); this.updateInfo();
 
