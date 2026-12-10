@@ -34,7 +34,8 @@ RV.register(class TeacherRhea extends RV.Level {
       ['Opposite of BIG?', 'SMALL', ['TALL', 'FAT']], ['Days in a week?', '7', ['5', '10']], ['Bees make...', 'HONEY', ['MILK', 'JAM']],
       ['20 / 2 = ?', '10', ['22', '4']], ['Frozen water is...', 'ICE', ['STEAM', 'SAND']],
     ];
-    this.SEASONS = [['MONSOON', '#5d6fa3'], ['AUTUMN', '#b5654a'], ['WINTER', '#8fb8d8'], ['SPRING', '#7ee0b0']];
+    // the school year starts in summer: [name, window sky colour, particle colour, falling style]
+    this.SEASONS = [['SUMMER', '#ffd78a', 0xfff3b0, 'sun'], ['MONSOON', '#5d6fa3', 0x9fd3ff, 'rain'], ['AUTUMN', '#b5654a', 0xff9f1c, 'leaf'], ['WINTER', '#8fb8d8', 0xffffff, 'snow']];
     RV.art.make(this, 'bg_class', 180, 320, (p) => {
       p.r(0, 0, 180, 320, '#e9d8b4'); p.dither(0, 0, 180, 140, '#e0cda6', 0);
       p.r(10, 26, 110, 56, '#6b4226'); p.r(13, 29, 104, 50, '#2f5d50');
@@ -185,10 +186,11 @@ RV.register(class TeacherRhea extends RV.Level {
     const wx = 260, wy = 52, ww = 88, wh = 100;
     g.fillStyle(RV.hex(this.SEASONS[this.season][1]), 1).fillRect(wx, wy, ww, wh);
     for (let i = 0; i < 12; i++) {
-      const px = wx + ((i * 37 + this.elapsed * (this.season === 0 ? 10 : 25)) % ww);
-      const py = wy + ((i * 53 + this.elapsed * (this.season === 0 ? 180 : 40)) % wh);
-      const col = [0x9fd3ff, 0xff9f1c, 0xffffff, 0xff7aa2][this.season];
-      g.fillStyle(col, 1).fillRect(px, py, this.season === 0 ? 2 : 4, this.season === 0 ? 8 : 4);
+      const kind = this.SEASONS[this.season][3], rain = kind === 'rain';
+      const px = wx + ((i * 37 + this.elapsed * (rain ? 10 : 25)) % ww);
+      const py = wy + ((i * 53 + this.elapsed * (rain ? 180 : kind === 'sun' ? 8 : 40)) % wh);
+      const col = this.SEASONS[this.season][2];
+      g.fillStyle(col, 1).fillRect(px, py, rain ? 2 : kind === 'sun' ? 3 : 4, rain ? 8 : kind === 'sun' ? 3 : 4);
     }
     g.fillStyle(0xfff6e9, 1).fillRect(wx + ww / 2 - 2, wy, 4, wh).fillRect(wx, wy + wh / 2 - 2, ww, 4);
 

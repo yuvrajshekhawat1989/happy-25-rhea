@@ -1,6 +1,6 @@
 // Arunachal: playing with Panam, Rhea's cousin brother who lives in the same house. He calls her Chichi;
 // she calls him Sha (or Panam). Three gentle activities, no way to lose:
-// catch the ball, hide and seek, and stopping him from installing ad games on her phone.
+// catch the ball, hide and seek, and stopping him from installing ad games on her iPad.
 // Then he gives her something he made.
 RV.register(class PlayWithPanam extends RV.Story {
   constructor() { super('PlayWithPanam'); this.hangout = true; }
@@ -61,7 +61,7 @@ RV.register(class PlayWithPanam extends RV.Story {
     this.tweens.killTweensOf(this.panam);
     this.panam.setVisible(true).setAlpha(1).setPosition(130, 600);
     await this.say([
-      ['panam', 'You always find me! ...Chichi, can I play on your phone?', 'happy'],
+      ['panam', 'You always find me! ...Chichi, can I play on your iPad?', 'happy'],
       ['rhea', 'Fine. Just don\'t install anything, Sha.', 'neutral'],
       ['', 'He immediately started tapping on every ad he could find.'],
       ['rhea', 'SHA! No no no no no!', 'shocked'],
@@ -70,7 +70,7 @@ RV.register(class PlayWithPanam extends RV.Story {
     await this.doAds(); if (!this.alive(id)) return;
     const junk = this.installed;
     await this.say([
-      ['rhea', junk ? `Phone saved. Mostly. I'll be deleting ${junk === 1 ? 'one game' : junk + ' games'} later.` : 'Phone saved. Not a single ad game. Ha!', 'happy'],
+      ['rhea', junk ? `iPad saved. Mostly. I'll be deleting ${junk === 1 ? 'one game' : junk + ' games'} later.` : 'iPad saved. Not a single ad game. Ha!', 'happy'],
       ['panam', 'Chichi, you\'re the best. Can we play again tomorrow? Instead of TV?', 'happy'],
       ['rhea', 'Tomorrow, and the day after, and the day after that.', 'happy'],
       ['panam', 'I made you something. Don\'t laugh.', 'neutral'],
@@ -79,7 +79,6 @@ RV.register(class PlayWithPanam extends RV.Story {
     await this.showGift();
     if (!this.alive(id)) return;
     await this.say([
-      ['rhea', '...I\'m not crying. It\'s just very windy.', 'sad'],
       ['rhea', 'This is going right next to my paintings.', 'happy'],
     ]);
     if (!this.alive(id)) return;
@@ -126,7 +125,7 @@ RV.register(class PlayWithPanam extends RV.Story {
   }
 
   // ── 3. STOP THE AD GAMES ─────────────────────────────────────
-  // Her phone fills the screen. Ads pop up; Panam's finger slides to INSTALL. Tap the tiny grey X
+  // Her iPad fills the screen. Ads pop up; Panam's finger slides to INSTALL. Tap the tiny grey X
   // before the install finishes. The big pink "CLOSE X" buttons are traps that open another ad.
   doAds() {
     return new Promise((done) => {
@@ -135,12 +134,13 @@ RV.register(class PlayWithPanam extends RV.Story {
       this.rhea.setPosition(318, 610); this.panam.setPosition(40, 606);
       this.phone = this.add.container(0, 0).setDepth(40);
       const g = this.add.graphics();
-      g.fillStyle(0x1a1423, 1).fillRoundedRect(44, 128, 272, 448, 22);
-      g.fillStyle(0x2b2140, 1).fillRoundedRect(50, 134, 260, 436, 18);
-      g.fillStyle(0xbfe6ff, 1).fillRect(60, 160, 240, 386);
-      g.fillStyle(0x1a1423, 1).fillRoundedRect(150, 142, 60, 8, 4);
+      // her iPad: wide body, slim even bezel, front camera dot
+      g.fillStyle(0x1a1423, 1).fillRoundedRect(22, 130, 316, 420, 16);
+      g.fillStyle(0x8b8b9e, 1).fillRoundedRect(26, 134, 308, 412, 14);
+      g.fillStyle(0xbfe6ff, 1).fillRect(38, 150, 284, 384);
+      g.fillStyle(0x1a1423, 1).fillCircle(180, 142, 3);
       this.phone.add(g);
-      this.phone.add(RV.ui.text(this, 68, 162, '12:00', 16, RV.COL.ink));
+      this.phone.add(RV.ui.text(this, 46, 152, '12:00', 16, RV.COL.ink));
       // her home screen: a few normal apps
       this.homeIcons = 0;
       [['#e63946', 'Music'], ['#2e9e5b', 'Photos'], ['#7a4fb0', 'Books'], ['#ff9f1c', 'Notes']].forEach(([c, n]) => this.addIcon(c, n, false));
@@ -151,7 +151,7 @@ RV.register(class PlayWithPanam extends RV.Story {
 
   addIcon(color, name, junk) {
     const i = this.homeIcons++;
-    const x = 92 + (i % 4) * 58, y = 206 + Math.floor(i / 4) * 66;
+    const x = 76 + (i % 5) * 52, y = 196 + Math.floor(i / 5) * 62;
     const g = this.add.graphics();
     g.fillStyle(RV.hex(color), 1).fillRoundedRect(x - 20, y - 20, 40, 40, 9);
     g.fillStyle(0xffffff, 0.35).fillRoundedRect(x - 16, y - 16, 14, 10, 4);
@@ -292,7 +292,7 @@ RV.register(class PlayWithPanam extends RV.Story {
         RV.ui.pop(this, a.c.x, a.c.y - 30, 'INSTALLED! :(', RV.COL.red);
         RV.ui.pop(this, this.panam.x + 20, this.panam.y - 70, 'YESSS!', RV.COL.gold);
         this.closeAd(a);
-        if (this.homeIcons < 16) this.addIcon(RV.pick(['#ff7aa2', '#ffd166', '#7ee0b0', '#7cc6ff', '#b9a3ff']), a.name.split(' ')[0], true);
+        if (this.homeIcons < 25) this.addIcon(RV.pick(['#ff7aa2', '#ffd166', '#7ee0b0', '#7cc6ff', '#b9a3ff']), a.name.split(' ')[0], true);
       }
     });
   }
@@ -314,8 +314,7 @@ RV.register(class PlayWithPanam extends RV.Story {
       g.fillStyle(0xe63946, 1).fillCircle(-6, -62, 8).fillCircle(8, -62, 8).fillTriangle(-14, -58, 16, -58, 1, -42);
       c.add([g,
         RV.ui.text(this, -50, 74, 'CHICHI', 20, '#e2557a', { origin: 0.5 }),
-        RV.ui.text(this, 34, 74, 'ME', 20, '#2e86ab', { origin: 0.5 }),
-        RV.ui.text(this, 0, -96, 'MY BEST FRIEND', 18, '#7a4fb0', { origin: 0.5 })]);
+        RV.ui.text(this, 34, 74, 'ME', 20, '#2e86ab', { origin: 0.5 })]);
       RV.audio.sfx('win');
       this.tweens.add({ targets: c, scale: 1, alpha: 1, angle: -3, duration: 400, ease: 'Back.out' });
       this.time.delayedCall(700, () => this.tap('TAP TO KEEP IT', 600).then(() => {
