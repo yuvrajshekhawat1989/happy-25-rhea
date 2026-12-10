@@ -133,9 +133,17 @@
         dl.onclick = () => { const a = document.createElement('a'); a.href = src; a.download = title.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.jpg'; document.body.appendChild(a); a.click(); a.remove(); };
         row.appendChild(back); row.appendChild(dl);
         if (savedId) {
+          // Two taps instead of window.confirm(): in fullscreen on a phone the browser's
+          // confirm box can open hidden behind the game and freeze the whole page.
           const del = el('button', '', 'DELETE'); del.style.background = '#c9184a';
+          let armed = false, disarm = null;
           del.onclick = () => {
-            if (!window.confirm('Delete this drawing? It cannot be undone.')) return;
+            if (!armed) {
+              armed = true; del.textContent = 'SURE? TAP AGAIN';
+              disarm = setTimeout(() => { armed = false; del.textContent = 'DELETE'; }, 4000);
+              return;
+            }
+            clearTimeout(disarm);
             try { storeSaved(loadSaved().filter((d) => d.id !== savedId)); } catch (e) { /* ignore */ }
             v.remove(); renderGallery();
           };
