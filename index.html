@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1423">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Rheaverse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0; padding: 0; height: 100%; background: #1a1423; overflow: hidden;
+      touch-action: none; overscroll-behavior: none;
+      -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #game { position: fixed; inset: 0; }
+    canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+    #rotate {
+      display: none; position: fixed; inset: 0; z-index: 10; background: #1a1423; color: #fff6e9;
+      font-family: 'VT323', monospace; font-size: 28px; text-align: center;
+      align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;
+    }
+    @media (orientation: landscape) and (max-height: 500px) { #rotate { display: flex; } }
+    /* Hidden text so the browser starts downloading both fonts right away */
+    .fontwarm { position: absolute; left: -999px; top: -999px; }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="rotate">Please turn your phone upright to play.</div>
+  <span class="fontwarm" style="font-family:'Press Start 2P'">.</span>
+  <span class="fontwarm" style="font-family:'VT323'">.</span>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js" crossorigin="anonymous"></script>
+
+  <!-- core -->
+  <script src="src/core/base.js"></script>
+  <script src="src/core/save.js"></script>
+  <script src="src/core/audio.js"></script>
+  <script src="src/core/art.js"></script>
+  <script src="src/art/characters.js"></script>
+  <script src="src/art/common.js"></script>
+  <script src="src/core/ui.js"></script>
+  <script src="src/core/dialogue.js"></script>
+  <script src="src/core/level.js"></script>
+  <script src="src/core/flow.js"></script>
+  <script src="src/core/pdfreader.js"></script>
+
+  <!-- scenes (Boot must be first) -->
+  <script src="src/scenes/Boot.js"></script>
+  <script src="src/scenes/Title.js"></script>
+  <script src="src/scenes/Prologue.js"></script>
+  <script src="src/scenes/TravelMap.js"></script>
+  <script src="src/scenes/cbe/RaceToClass.js"></script>
+  <script src="src/scenes/cbe/EscapeShadow.js"></script>
+  <script src="src/scenes/cbe/Graduation.js"></script>
+  <script src="src/scenes/blr/SilkBoard.js"></script>
+  <script src="src/scenes/blr/BurgerStack.js"></script>
+  <script src="src/scenes/blr/SobhaID.js"></script>
+  <script src="src/scenes/blr/DeadlineTyper.js"></script>
+  <script src="src/scenes/blr/MoveIn.js"></script>
+  <script src="src/scenes/blr/CubbonChill.js"></script>
+  <script src="src/scenes/blr/BigRedButton.js"></script>
+  <script src="src/scenes/arp/PaintHills.js"></script>
+  <script src="src/scenes/arp/TryEverything.js"></script>
+  <script src="src/scenes/arp/TeacherRhea.js"></script>
+  <script src="src/scenes/arp/Crossroads.js"></script>
+  <script src="src/scenes/arp/Cake.js"></script>
+
+  <script src="src/main.js"></script>
+</body>
+</html>

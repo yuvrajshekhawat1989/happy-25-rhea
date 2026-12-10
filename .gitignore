@@ -1,0 +1,9 @@
+# local tooling / editor
+.claude/
+*.tmp
+Thumbs.db
+.DS_Store
+
+# leftovers from the 8-bit experiment (the game no longer uses these)
+assets/music/chip/
+tools/chiptune/
