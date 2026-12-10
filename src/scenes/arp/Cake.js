@@ -135,7 +135,8 @@ RV.register(class Cake extends RV.Story {
       ['b', 'Move-in Day'], ['b', 'Ecoworld Burger Stack'], ['b', 'The Big Red Button'], ['s', ''],
       ['p', 'CHAPTER 3 - ARUNACHAL'], ['b', 'Art Studio'], ['b', 'Playing with Panam'], ['b', 'Teacher {NAME}'], ['s', ''],
       ['b', 'Chapter 26 is still unwritten.'], ['b', 'That\'s the exciting part.'], ['s', ''], ['s', ''],
-      ['g', 'THE END'], ['b', '(for now)'],
+      ['g', 'THE END'], ['b', '(for now)'], ['s', ''], ['s', ''],
+      ['p', 'P.S.'], ['b', 'Don\'t forget to get'], ['b', 'your passport!'],
     ];
     const c = this.add.container(0, RV.H + 20).setDepth(D + 1);
     let y = 0;

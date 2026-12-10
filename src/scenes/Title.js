@@ -1,7 +1,7 @@
 RV.register(class Title extends Phaser.Scene {
   constructor() { super('Title'); }
 
-  init(data) { this.openLevels = !!(data && data.levels); }
+  init(data) { this.openLevels = !!(data && data.levels); this.loaded = !!(data && data.loaded); }
 
   create() {
     this.cameras.main.fadeIn(400, 26, 20, 35);
@@ -30,7 +30,7 @@ RV.register(class Title extends Phaser.Scene {
     const sub = RV.ui.title(this, W / 2, 178, 'LEVEL 25 UNLOCKED', 8, RV.COL.gold, { origin: 0.5 });
     this.tweens.add({ targets: sub, alpha: 0.3, duration: 700, yoyo: true, repeat: -1 });
 
-    const rhea = RV.chars.sprite(this, W / 2, 596, 'rhea').walk(true);
+    const rhea = RV.chars.sprite(this, W / 2, 632, 'rhea').walk(true);
     rhea.setScale(4);
 
     const idx = RV.save.get('idx') || 0;
@@ -52,6 +52,24 @@ RV.register(class Title extends Phaser.Scene {
     const games = this.minigames();
     const n = games.filter((g) => RV.flow.isCleared(g.i)).length;
     if (n > 0) RV.ui.text(this, W / 2, y + 26, `${n}/${games.length} cleared`, 20, RV.COL.gold, { origin: [0.5, 0] });
+
+    // save the current game to a file / load a game from a file
+    y += 70;
+    RV.ui.button(this, W / 2 - 56, y, 104, 34, 'SAVE FILE', () => {
+      RV.save.exportFile();
+      RV.ui.pop(this, W / 2, y - 34, 'SAVED TO FILE!', RV.COL.mint);
+    }, { fill: RV.COL.plum, once: false });
+    RV.ui.button(this, W / 2 + 56, y, 104, 34, 'LOAD FILE', () => {
+      RV.save.importFile((ok, why) => {
+        if (!this.scene.isActive()) return;
+        if (ok) this.scene.restart({ loaded: true });
+        else RV.ui.pop(this, W / 2, y - 34, why || 'Couldn\'t load that.', RV.COL.red);
+      });
+    }, { fill: RV.COL.plum, once: false });
+    if (this.loaded) {
+      this.loaded = false;
+      RV.ui.pop(this, W / 2, 230, 'GAME LOADED!', RV.COL.mint, 16);
+    }
     if (this.openLevels) this.levelSelect();
 
     // mute + fullscreen

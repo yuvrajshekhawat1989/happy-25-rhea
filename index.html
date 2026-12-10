@@ -24,6 +24,32 @@
       align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;
     }
     @media (orientation: landscape) and (max-height: 500px) { #rotate { display: flex; } }
+    /* Lock screen (shown before the game until the code is entered) */
+    #lock {
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 20; background: #1a1423;
+      align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;
+      color: #fff6e9; text-align: center; font-family: 'VT323', monospace;
+    }
+    #lock-box { width: 100%; max-width: 320px; }
+    #lock-box.shake { animation: lockshake 0.35s; }
+    @keyframes lockshake { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+    .padlock { position: relative; width: 72px; height: 84px; margin: 0 auto 22px; }
+    .padlock .shackle {
+      position: absolute; left: 14px; top: 0; width: 44px; height: 44px; box-sizing: border-box;
+      border: 9px solid #ffd166; border-bottom: none; border-radius: 22px 22px 0 0; transition: transform 0.4s;
+    }
+    .padlock .body { position: absolute; left: 0; bottom: 0; width: 72px; height: 50px; background: #ff7aa2; border: 4px solid #fff6e9; box-sizing: border-box; }
+    .padlock .body::after { content: ''; position: absolute; left: 28px; top: 12px; width: 8px; height: 16px; background: #1a1423; }
+    #lock-box.open .shackle { transform: translateY(-14px) rotate(-20deg); transform-origin: left bottom; }
+    #lock h1 { font-family: 'Press Start 2P', monospace; font-size: 18px; color: #ffd166; margin: 0 0 14px; line-height: 1.5; }
+    #lock p { font-size: 24px; margin: 0 0 18px; line-height: 1.1; }
+    #lock-code {
+      width: 200px; font-family: 'Press Start 2P', monospace; font-size: 28px; letter-spacing: 14px; text-align: center;
+      padding: 12px 0 12px 14px; background: #2b2140; color: #fff6e9; border: 4px solid #fff6e9; outline: none; border-radius: 0;
+      -webkit-user-select: text; user-select: text; touch-action: manipulation;
+    }
+    #lock-code:focus { border-color: #ffd166; }
+    #lock-msg { min-height: 30px; margin-top: 14px; font-size: 26px; color: #ff9aa2; }
     /* Hidden text so the browser starts downloading both fonts right away */
     .fontwarm { position: absolute; left: -999px; top: -999px; }
   </style>
@@ -31,6 +57,15 @@
 <body>
   <div id="game"></div>
   <div id="rotate">Please turn your phone upright to play.</div>
+  <div id="lock">
+    <form id="lock-box" autocomplete="off">
+      <div class="padlock"><div class="shackle"></div><div class="body"></div></div>
+      <h1>RHEAVERSE<br>IS LOCKED</h1>
+      <p>Hint: the last four digits<br>of your phone number</p>
+      <input id="lock-code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Code">
+      <div id="lock-msg"></div>
+    </form>
+  </div>
   <span class="fontwarm" style="font-family:'Press Start 2P'">.</span>
   <span class="fontwarm" style="font-family:'VT323'">.</span>
 
